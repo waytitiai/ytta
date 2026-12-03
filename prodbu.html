@@ -930,96 +930,6 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 }
 
 
-======================
-  .sb-welcome-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.sb-welcome-box {
-  background: #141414;
-  border: 1px solid #333333;
-  border-radius: 12px;
-  width: 100%;
-  max-width: 640px;
-  overflow: hidden;
-  position: relative;
-}
-.sb-welcome-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  border-bottom: 1px solid #262626;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-}
-.sb-welcome-close {
-  background: none;
-  border: none;
-  color: #a3a3a3;
-  font-size: 24px;
-  cursor: pointer;
-  line-height: 1;
-}
-.sb-welcome-close:hover {
-  color: #ffffff;
-}
-/* Wadah Video & Thumbnail 16:9 */
-.sb-welcome-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000000;
-  cursor: pointer;
-}
-.sb-welcome-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-/* Tombol Play di Tengah Thumbnail */
-.sb-welcome-play-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 64px;
-  height: 64px;
-  background: rgba(16, 185, 129, 0.9);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.sb-welcome-media:hover .sb-welcome-play-btn {
-  transform: translate(-50%, -50%) scale(1.1);
-  background: #10b981;
-}
-.sb-welcome-play-btn::after {
-  content: "";
-  display: block;
-  margin-left: 4px;
-  border-style: solid;
-  border-width: 12px 0 12px 20px;
-  border-color: transparent transparent transparent #050505;
-}
-.sb-welcome-iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
 
 </style>
 
@@ -1139,21 +1049,24 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 </div>
 
 
-  <div id="sbWelcomeModal" class="sb-welcome-overlay">
-  <div class="sb-welcome-box">
-    <div class="sb-welcome-header">
+<div id="sbWelcomeModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); z-index:999999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+  <div style="background:#141414; border:1px solid #333; border-radius:12px; width:100%; max-width:640px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.8);">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #262626; color:#fff; font-family:sans-serif; font-size:14px; font-weight:bold;">
       <span>📢 Panduan Cara Order & Pengumuman Baru</span>
-      <button id="sbWelcomeClose" class="sb-welcome-close">&times;</button>
+      <button id="sbWelcomeClose" style="background:none; border:none; color:#aaa; font-size:24px; cursor:pointer; line-height:1;">&times;</button>
     </div>
 
-    <!-- Ganti data-video dengan link /preview?rm=minimal video Drive abang -->
-    <div id="sbWelcomeMedia" class="sb-welcome-media" data-video="https://drive.google.com/file/d/1P__7sFVDfECTghOBUfMX-OfT_CRC9y3V/preview?rm=minimal" allow="autoplay">
-      <!-- Ganti src dengan link gambar thumbnail abang -->
-      <img src="https://framerusercontent.com/images/yXGPDic315z2iAzqTHc1HPkv6jg.gif" alt="Panduan Order" class="sb-welcome-thumb">
-      <div class="sb-welcome-play-btn"></div>
+    <div id="sbWelcomeMedia" data-video="https://google.com" style="position:relative; width:100%; aspect-ratio:16/9; background:#000; cursor:pointer;">
+      <img src="LINK_GAMBAR_THUMBNAIL_ABANG" alt="Panduan Order" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; background:rgba(16,185,129,0.95); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
+        <div style="margin-left:4px; border-style:solid; border-width:12px 0 12px 20px; border-color:transparent transparent transparent #050505;"></div>
+      </div>
     </div>
+
   </div>
 </div>
+
 
 
 
