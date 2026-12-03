@@ -930,6 +930,96 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 }
 
 
+======================
+  .sb-welcome-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sb-welcome-box {
+  background: #141414;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 640px;
+  overflow: hidden;
+  position: relative;
+}
+.sb-welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #262626;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sb-welcome-close {
+  background: none;
+  border: none;
+  color: #a3a3a3;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+.sb-welcome-close:hover {
+  color: #ffffff;
+}
+/* Wadah Video & Thumbnail 16:9 */
+.sb-welcome-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  cursor: pointer;
+}
+.sb-welcome-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Tombol Play di Tengah Thumbnail */
+.sb-welcome-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  background: rgba(16, 185, 129, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.sb-welcome-media:hover .sb-welcome-play-btn {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #10b981;
+}
+.sb-welcome-play-btn::after {
+  content: "";
+  display: block;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #050505;
+}
+.sb-welcome-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 
 </style>
 
@@ -1047,6 +1137,25 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 
   </div>
 </div>
+
+
+  <div id="sbWelcomeModal" class="sb-welcome-overlay">
+  <div class="sb-welcome-box">
+    <div class="sb-welcome-header">
+      <span>📢 Panduan Cara Order & Pengumuman Baru</span>
+      <button id="sbWelcomeClose" class="sb-welcome-close">&times;</button>
+    </div>
+
+    <!-- Ganti data-video dengan link /preview?rm=minimal video Drive abang -->
+    <div id="sbWelcomeMedia" class="sb-welcome-media" data-video="https://drive.google.com/file/d/1P__7sFVDfECTghOBUfMX-OfT_CRC9y3V/preview?rm=minimal" allow="autoplay">
+      <!-- Ganti src dengan link gambar thumbnail abang -->
+      <img src="https://framerusercontent.com/images/yXGPDic315z2iAzqTHc1HPkv6jg.gif" alt="Panduan Order" class="sb-welcome-thumb">
+      <div class="sb-welcome-play-btn"></div>
+    </div>
+  </div>
+</div>
+
+
 
 <script>
 // =====================
@@ -1216,6 +1325,52 @@ document.addEventListener("keydown", (e) => {
     aboutModal.style.display = "none";
   }
 });
+
+
+  // =====================
+// WELCOME DRIVE VIDEO POPUP (WITH THUMBNAIL)
+// =====================
+window.addEventListener("load", () => {
+  const welcomeModal = document.getElementById("sbWelcomeModal");
+  const welcomeClose = document.getElementById("sbWelcomeClose");
+  const welcomeMedia = document.getElementById("sbWelcomeMedia");
+
+  // Simpan HTML thumbnail awal agar bisa dikembalikan jika modal dibuka ulang
+  const initialThumbHTML = welcomeMedia ? welcomeMedia.innerHTML : "";
+
+  // Muncul otomatis 1x per sesi browser
+  if (welcomeModal && !sessionStorage.getItem("sbPopupSeen")) {
+    welcomeModal.style.display = "flex";
+  }
+
+  // Saat thumbnail diklik, ubah menjadi iframe Google Drive
+  if (welcomeMedia) {
+    welcomeMedia.addEventListener("click", () => {
+      const videoUrl = welcomeMedia.getAttribute("data-video");
+      if (videoUrl && !welcomeMedia.querySelector("iframe")) {
+        welcomeMedia.innerHTML = `<iframe class="sb-welcome-iframe" src="${videoUrl}" allow="autoplay" allowfullscreen></iframe>`;
+      }
+    });
+  }
+
+  function closeWelcomePopup() {
+    if (!welcomeModal) return;
+    welcomeModal.style.display = "none";
+    // Reset kembali ke thumbnail agar video Drive berhenti memutar suara
+    if (welcomeMedia) welcomeMedia.innerHTML = initialThumbHTML;
+    sessionStorage.setItem("sbPopupSeen", "true");
+  }
+
+  if (welcomeClose) welcomeClose.addEventListener("click", closeWelcomePopup);
+
+  if (welcomeModal) {
+    welcomeModal.addEventListener("click", (e) => {
+      if (e.target === welcomeModal) closeWelcomePopup();
+    });
+  }
+});
+
+
 </script>
 
 
