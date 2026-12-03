@@ -1053,12 +1053,12 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
   <div style="background:#141414; border:1px solid #333; border-radius:12px; width:100%; max-width:640px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.8);">
     
     <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #262626; color:#fff; font-family:sans-serif; font-size:14px; font-weight:bold;">
-      <span>📢 Panduan Cara Order & Pengumuman Baru</span>
+      <span>📢 Panduan Pembelian dan Custom Order</span>
       <button id="sbWelcomeClose" style="background:none; border:none; color:#aaa; font-size:24px; cursor:pointer; line-height:1;">&times;</button>
     </div>
 
     <div id="sbWelcomeMedia" data-video="https://drive.google.com/file/d/1kYtsqS1BXntmIqoM8Q_wAKtnt7eLFkpq/preview?rm=minimal" style="position:relative; width:100%; aspect-ratio:16/9; background:#000; cursor:pointer;">
-      <img src="https://framerusercontent.com/images/yXGPDic315z2iAzqTHc1HPkv6jg.gif?width=426&height=240" alt="Panduan Order" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <img src="https://framerusercontent.com/images/yXGPDic315z2iAzqTHc1HPkv6jg.gif" alt="Panduan Order" style="width:100%; height:100%; object-fit:cover; display:block;">
       <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; background:rgba(16,185,129,0.95); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
         <div style="margin-left:4px; border-style:solid; border-width:12px 0 12px 20px; border-color:transparent transparent transparent #050505;"></div>
       </div>
@@ -1258,10 +1258,8 @@ window.addEventListener("load", () => {
 
   // Saat thumbnail diklik, ubah menjadi iframe Google Drive
   if (welcomeMedia) {
-    welcomeMedia.addEventListener("click", () => {
-      const videoUrl = welcomeMedia.getAttribute("data-video");
-      if (videoUrl && !welcomeMedia.querySelector("iframe")) {
-        welcomeMedia.innerHTML = `<iframe class="sb-welcome-iframe" src="${videoUrl}" allow="autoplay" allowfullscreen></iframe>`;
+    welcomeMedia.innerHTML = `<iframe src="${videoUrl}" style="position:absolute !important; top:0 !important; left:0 !important; width:100% !important; height:100% !important; border:0 !important; display:block !important;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+
       }
     });
   }
