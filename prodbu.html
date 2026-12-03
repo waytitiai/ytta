@@ -1082,29 +1082,28 @@ document.addEventListener("DOMContentLoaded", () => {
       let html = "";
 
       rows.forEach(row => {
-        // 🔥 Menangkap seluruh struktur <div class='sb-card'>...</div> dari kolom terakhir CSV
-        const startIdx = row.indexOf("<div class='sb-card'");
-        if (startIdx !== -1) {
-          let cardHtml = row.substring(startIdx).trim();
-          // Bersihkan tanda kutip pembungkus CSV di akhir baris jika ada
-          if (cardHtml.endsWith('"')) {
-            cardHtml = cardHtml.slice(0, -1);
-          }
-          // Kembalikan kutip ganda CSV ("") menjadi (")
-          cardHtml = cardHtml.replace(/""/g, '"');
-          html += cardHtml;
+        // Ambil mulai dari tag <div pertama di baris tersebut sampai akhir baris
+        const start = row.indexOf("<div");
+        if (start !== -1) {
+          let card = row.substring(start).trim();
+          // Hapus tanda kutip penutup CSV (") di paling ujung kanan jika ada
+          if (card.endsWith('"')) card = card.slice(0, -1);
+          // Ubah kutip ganda CSV ("") menjadi kutip normal (")
+          card = card.replace(/""/g, '"');
+          html += card;
         }
       });
 
       document.querySelector(".model-grid").innerHTML = html;
 
-      // Ambil ulang semua kartu setelah berhasil di-inject
-      cards = document.querySelectorAll(".sb-card");
+      // Ambil ulang kartu (mendukung baik class .sb-card maupun .product-card)
+      cards = document.querySelectorAll(".sb-card, .product-card");
 
-      // Jalankan filter & search setelah kartu terpasang
       initAfterLoad();
     });
 });
+
+
 
 // =====================
 // INIT AFTER LOAD
