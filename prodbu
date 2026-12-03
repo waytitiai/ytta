@@ -856,7 +856,81 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
     margin-top: 20%;
   }
 }
-  
+
+.sb-card {
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.sb-card:hover {
+  border-color: #404040;
+  transform: translateY(-2px);
+}
+.sb-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.sb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+.sb-media .sb-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.sb-card:hover .sb-hover {
+  opacity: 1;
+}
+.sb-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+.sb-meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f3f4f6;
+  text-align: center;
+}
+.sb-actions {
+  display: flex;
+  gap: 8px;
+}
+.sb-actions a {
+  flex: 1;
+  text-align: center;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.sb-btn-buy {
+  background: #10b981;
+  color: #050505;
+}
+.sb-btn-custom {
+  background: #262626;
+  color: #ffffff;
+  border: 1px solid #404040;
+}
+
+
+
 </style>
 
 <body>
@@ -866,7 +940,7 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
   <div class="left">
     <div class="menu-btn" onclick="toggleMenu()">☰</div>
     <a href="index.html" class="logo">
-  <img src="https://files.catbox.moe/vpqdr9.png">
+  <img src="images/Copilot_20260613_135935.png">
 </a>
   </div>
   
@@ -879,8 +953,8 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 
 <!-- SIDEBAR -->
 <div id="sidebar" class="sidebar">
-  <a href="https://javai.myr.id/m/ytta-content-access" target="_blank" rel="noopener noreferrer">Membership</a>
-  <a href="https://javai.myr.id/catalog/ytta-po/" target="_blank" rel="noopener noreferrer">Private Order</a>
+  <a href="https://javai.myr.id/m/bacolpedia-gallery-access" target="_blank" rel="noopener noreferrer">Membership</a>
+  <a href="https://forms.gle/iwwKzH7TiPywB4VK7" target="_blank" rel="noopener noreferrer">Private Order</a>
   <a href="products.html">Products</a>
   <a href="models.html">FAP Models</a>
   
@@ -919,15 +993,7 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 <div class="model-grid"></div> <!-- model-grid -->
 </div> <!-- layout -->
 
-<div id="modal" class="modal">
-  <div class="modal-content">
 
-    <span id="close">&times;</span>
-
-    <div id="checkout-container"></div>
-
-  </div>
-</div>
 
 
 
@@ -982,15 +1048,13 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
   </div>
 </div>
 
-<!-- SCRIPT -->
 <script>
-
 // =====================
 // TOPBAR SCROLL
 // =====================
 window.addEventListener("scroll", function () {
   const topbar = document.querySelector(".topbar");
-  topbar.classList.toggle("scrolled", window.scrollY > 10);
+  if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 10);
 });
 
 // =====================
@@ -1004,13 +1068,13 @@ function toggleMenu() {
 // GLOBAL
 // =====================
 let cards = [];
-const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxSFg07c0hg4BKKKw1EkhGcrEcZYtTue0X-ySjDIeu9j3xOevlBqn_L-VX8vhii9hclAZAIWMf8iNb/pub?gid=1482166403&single=true&output=csv";
+// GANTI URL CSV INI DENGAN URL PUBLISH-TO-WEB SHEET KATALOG BARU ABANG
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSjhNpmcFsKqzx8xTAf3RvNulKpM_4IaIiDz03_bQ0EbtDs1vabO1W7bwVgRJThJAXYWv2eVNZXAZCd/pub?gid=1950784470&single=true&output=csv";
 
 // =====================
 // LOAD DATA FROM SHEET
 // =====================
 document.addEventListener("DOMContentLoaded", () => {
-
   fetch(sheetURL)
     .then(res => res.text())
     .then(data => {
@@ -1018,26 +1082,34 @@ document.addEventListener("DOMContentLoaded", () => {
       let html = "";
 
       rows.forEach(row => {
-        const match = row.match(/<a[\s\S]*?<\/a>/); // 🔥 tahan multiline
-        if (match) html += match[0];
+        // 🔥 Menangkap seluruh struktur <div class='sb-card'>...</div> dari kolom terakhir CSV
+        const startIdx = row.indexOf("<div class='sb-card'");
+        if (startIdx !== -1) {
+          let cardHtml = row.substring(startIdx).trim();
+          // Bersihkan tanda kutip pembungkus CSV di akhir baris jika ada
+          if (cardHtml.endsWith('"')) {
+            cardHtml = cardHtml.slice(0, -1);
+          }
+          // Kembalikan kutip ganda CSV ("") menjadi (")
+          cardHtml = cardHtml.replace(/""/g, '"');
+          html += cardHtml;
+        }
       });
 
       document.querySelector(".model-grid").innerHTML = html;
 
-      // 🔥 ambil ulang setelah inject
-      cards = document.querySelectorAll(".product-link");
+      // Ambil ulang semua kartu setelah berhasil di-inject
+      cards = document.querySelectorAll(".sb-card");
 
-      // 🔥 init semua fitur setelah data masuk
+      // Jalankan filter & search setelah kartu terpasang
       initAfterLoad();
     });
-
 });
 
 // =====================
-// INIT AFTER LOAD (FIXED)
+// INIT AFTER LOAD
 // =====================
 function initAfterLoad() {
-
   const buttons = document.querySelectorAll(".filter-bar button");
   const searchBox = document.getElementById("searchBox");
   const modal = document.getElementById("modal");
@@ -1045,9 +1117,7 @@ function initAfterLoad() {
 
   let currentFilter = "all";
 
-  // =====================
   // FILTER BUTTON
-  // =====================
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
       buttons.forEach(b => b.classList.remove("active"));
@@ -1058,22 +1128,19 @@ function initAfterLoad() {
     });
   });
 
-  // =====================
-  // SEARCH
-  // =====================
+  // SEARCH INPUT
   if (searchBox) {
     searchBox.addEventListener("input", applyFilter);
   }
 
-  // =====================
   // APPLY FILTER
-  // =====================
   function applyFilter() {
-    const keyword = (searchBox?.value || "").toLowerCase();
+    const keyword = (searchBox?.value || "").toLowerCase().trim();
 
     cards.forEach(card => {
       const category = (card.dataset.category || "").toLowerCase();
       const name = (card.dataset.name || "").toLowerCase();
+      const id = (card.dataset.id || "").toLowerCase();
       const tags = (card.dataset.tags || "").toLowerCase();
 
       const matchFilter =
@@ -1082,27 +1149,19 @@ function initAfterLoad() {
         tags.includes(currentFilter);
 
       const matchSearch =
+        keyword === "" ||
         name.includes(keyword) ||
+        id.includes(keyword) ||
         tags.includes(keyword);
 
-      card.style.display = (matchFilter && matchSearch) ? "block" : "none";
+      // Pakai "flex" agar susunan gambar, harga, dan tombol tetap rapi
+      card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
     });
   }
 
-  // =====================
-  // MODAL OPEN (FIXED FOR DYNAMIC)
-  // =====================
-  cards.forEach(card => {
-    card.addEventListener("click", (e) => {
-      e.preventDefault();
-      openModal(card);
-    });
-  });
-
-  // =====================
-  // MODAL CLOSE
-  // =====================
+  // MODAL CLOSE (Jika masih dipakai)
   function closeModal() {
+    if (!modal) return;
     modal.style.display = "none";
     const container = document.getElementById("checkout-container");
     if (container) container.innerHTML = "";
@@ -1110,71 +1169,36 @@ function initAfterLoad() {
 
   if (closeBtn) closeBtn.onclick = closeModal;
 
-  modal.addEventListener("click", (e) => {
-    if (!e.target.closest(".modal-content")) {
-      closeModal();
-    }
-  });
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (!e.target.closest(".modal-content")) {
+        closeModal();
+      }
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
   });
 }
 
-
 // =====================
-// OPEN MODAL FUNCTION (UNCHANGED)
-// =====================
-function openModal(card) {
-  const modal = document.getElementById("modal");
-  const container = document.getElementById("checkout-container");
-
-  container.innerHTML = `
-    <iframe 
-      src="${card.dataset.link}" 
-      style="width:100%; height:100%; border:0;"
-      allowfullscreen
-      allowpaymentrequest
-      scrolling="yes"
-      data-hide-merchant-logo="true" 
-      data-hide-product-images="true" 
-      data-hide-header="true" 
-      data-hide-badge-secure="true" 
-      data-hide-language="true" 
-      data-hide-desc-product="true"
-    ></iframe>
-  `;
-
-  modal.style.display = "block";
-
-  setTimeout(() => {
-    const oldScript = document.querySelector('script[src*="mayarEmbed"]');
-    if (oldScript) oldScript.remove();
-
-    const script = document.createElement("script");
-    script.src = "https://mayarembed.r2.mayar.id/mayarEmbed.min.js";
-    script.async = true;
-    document.body.appendChild(script);
-  }, 100);
-}
-
-
-// =====================
-// ABOUT MODAL (UNCHANGED)
+// ABOUT MODAL
 // =====================
 const aboutModal = document.getElementById("aboutModal");
 const aboutClose = document.querySelector(".about-close");
 const aboutBtn = document.getElementById("aboutBtn");
 
-if (aboutBtn) {
+if (aboutBtn && aboutModal) {
   aboutBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    document.getElementById("sidebar").classList.remove("active");
-    document.getElementById("aboutModal").style.display = "block";
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) sidebar.classList.remove("active");
+    aboutModal.style.display = "block";
   });
 }
 
-if (aboutClose) {
+if (aboutClose && aboutModal) {
   aboutClose.onclick = () => {
     aboutModal.style.display = "none";
   };
@@ -1189,13 +1213,13 @@ if (aboutModal) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
+  if (e.key === "Escape" && aboutModal) {
     aboutModal.style.display = "none";
   }
 });
-
 </script>
 
+
  </body>
-<script src="https://mayarembed.r2.mayar.id/mayarEmbed.min.js"></script>
+
 </html>
