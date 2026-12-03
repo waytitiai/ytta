@@ -1240,7 +1240,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 
-  // =====================
+// =====================
 // WELCOME DRIVE VIDEO POPUP (WITH THUMBNAIL)
 // =====================
 window.addEventListener("load", () => {
@@ -1258,8 +1258,10 @@ window.addEventListener("load", () => {
 
   // Saat thumbnail diklik, ubah menjadi iframe Google Drive
   if (welcomeMedia) {
-    welcomeMedia.innerHTML = `<iframe src="${videoUrl}" style="position:absolute !important; top:0 !important; left:0 !important; width:100% !important; height:100% !important; border:0 !important; display:block !important;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-
+    welcomeMedia.addEventListener("click", () => {
+      const videoUrl = welcomeMedia.getAttribute("data-video");
+      if (videoUrl && !welcomeMedia.querySelector("iframe")) {
+        welcomeMedia.innerHTML = `<iframe class="sb-welcome-iframe" src="${videoUrl}" allow="autoplay" allowfullscreen></iframe>`;
       }
     });
   }
@@ -1280,6 +1282,8 @@ window.addEventListener("load", () => {
     });
   }
 });
+
+
 
 
 </script>
