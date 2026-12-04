@@ -856,7 +856,192 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
     margin-top: 20%;
   }
 }
+
+.sb-card {
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.sb-card:hover {
+  border-color: #404040;
+  transform: translateY(-2px);
+}
+.sb-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.sb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+.sb-media .sb-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.sb-card:hover .sb-hover {
+  opacity: 1;
+}
+.sb-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+.sb-meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f3f4f6;
+  text-align: center;
+}
+.sb-actions {
+  display: flex;
+  gap: 8px;
+}
+.sb-actions a {
+  flex: 1;
+  text-align: center;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.sb-btn-buy {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+.sb-btn-custom {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #404040;
+}
+
+
+
+/* VIDEO POPUP */
+.sb-welcome-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* SEMENTARA: video testing */
+  background: #000;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* THUMBNAIL */
+.sb-welcome-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* IFRAME */
+.sb-welcome-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #sbWelcomeModal > div {
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sb-welcome-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+  }
+}
+
+/* WELCOME VIDEO - DESKTOP & MOBILE */
+#sbWelcomeMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+#sbWelcomeMedia iframe,
+#sbWelcomeMedia .sb-welcome-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100%;
+  min-height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #sbWelcomeModal {
+    padding: 12px !important;
+  }
+
+  #sbWelcomeModal > div {
+    width: 100% !important;
+    max-width: 640px;
+  }
+
+  #sbWelcomeMedia {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+}
+
+
+/* TES DIAGNOSTIK MOBILE */
+@media (max-width: 768px) {
+  #sbWelcomeMedia {
+    width: 100% !important;
+    height: 400px !important;
+    min-height: 400px !important;
+    aspect-ratio: auto !important;
+    outline: 3px solid lime !important;
+    overflow: visible !important;
+  }
+
+  #sbWelcomeMedia iframe {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute !important;
+    inset: 0 !important;
+  }
+}
+
+
   
+
+
+
 </style>
 
 <body>
@@ -974,15 +1159,37 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
   </div>
 </div>
 
-<!-- SCRIPT -->
-<script>
 
+<div id="sbWelcomeModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); z-index:999999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+  <div style="background:#141414; border:1px solid #333; border-radius:12px; width:100%; max-width:640px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.8);">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #262626; color:#fff; font-family:sans-serif; font-size:14px; font-weight:bold;">
+      <span>📢 Panduan Pembelian dan Custom Order</span>
+      <button id="sbWelcomeClose" style="background:none; border:none; color:#aaa; font-size:24px; cursor:pointer; line-height:1;">&times;</button>
+    </div>
+
+      <div id="sbWelcomeMedia"
+     data-video="https://drive.google.com/file/d/1kYtsqS1BXntmIqoM8Q_wAKtnt7eLFkpq/preview?rm=minimal"
+     style="position:relative; width:100%; aspect-ratio:16/9; background:#000; overflow:hidden;">
+      <img src="https://framerusercontent.com/images/yXGPDic315z2iAzqTHc1HPkv6jg.gif" alt="Panduan Order" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; background:rgba(16,185,129,0.95); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
+        <div style="margin-left:4px; border-style:solid; border-width:12px 0 12px 20px; border-color:transparent transparent transparent #050505;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<script>
 // =====================
 // TOPBAR SCROLL
 // =====================
 window.addEventListener("scroll", function () {
   const topbar = document.querySelector(".topbar");
-  topbar.classList.toggle("scrolled", window.scrollY > 10);
+  if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 10);
 });
 
 // =====================
@@ -996,13 +1203,13 @@ function toggleMenu() {
 // GLOBAL
 // =====================
 let cards = [];
-const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxSFg07c0hg4BKKKw1EkhGcrEcZYtTue0X-ySjDIeu9j3xOevlBqn_L-VX8vhii9hclAZAIWMf8iNb/pub?gid=1482166403&single=true&output=csv";
+// GANTI URL CSV INI DENGAN URL PUBLISH-TO-WEB SHEET KATALOG BARU ABANG
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSjhNpmcFsKqzx8xTAf3RvNulKpM_4IaIiDz03_bQ0EbtDs1vabO1W7bwVgRJThJAXYWv2eVNZXAZCd/pub?gid=1950784470&single=true&output=csv";
 
 // =====================
 // LOAD DATA FROM SHEET
 // =====================
 document.addEventListener("DOMContentLoaded", () => {
-
   fetch(sheetURL)
     .then(res => res.text())
     .then(data => {
@@ -1010,26 +1217,33 @@ document.addEventListener("DOMContentLoaded", () => {
       let html = "";
 
       rows.forEach(row => {
-        const match = row.match(/<a[\s\S]*?<\/a>/); // 🔥 tahan multiline
-        if (match) html += match[0];
+        // Ambil mulai dari tag <div pertama di baris tersebut sampai akhir baris
+        const start = row.indexOf("<div");
+        if (start !== -1) {
+          let card = row.substring(start).trim();
+          // Hapus tanda kutip penutup CSV (") di paling ujung kanan jika ada
+          if (card.endsWith('"')) card = card.slice(0, -1);
+          // Ubah kutip ganda CSV ("") menjadi kutip normal (")
+          card = card.replace(/""/g, '"');
+          html += card;
+        }
       });
 
       document.querySelector(".model-grid").innerHTML = html;
 
-      // 🔥 ambil ulang setelah inject
-      cards = document.querySelectorAll(".product-link");
+      // Ambil ulang kartu (mendukung baik class .sb-card maupun .product-card)
+      cards = document.querySelectorAll(".sb-card, .product-card");
 
-      // 🔥 init semua fitur setelah data masuk
       initAfterLoad();
     });
-
 });
 
+
+
 // =====================
-// INIT AFTER LOAD (FIXED)
+// INIT AFTER LOAD
 // =====================
 function initAfterLoad() {
-
   const buttons = document.querySelectorAll(".filter-bar button");
   const searchBox = document.getElementById("searchBox");
   const modal = document.getElementById("modal");
@@ -1037,9 +1251,7 @@ function initAfterLoad() {
 
   let currentFilter = "all";
 
-  // =====================
   // FILTER BUTTON
-  // =====================
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
       buttons.forEach(b => b.classList.remove("active"));
@@ -1050,22 +1262,28 @@ function initAfterLoad() {
     });
   });
 
-  // =====================
-  // SEARCH
-  // =====================
+  // SEARCH INPUT
   if (searchBox) {
     searchBox.addEventListener("input", applyFilter);
   }
 
-  // =====================
+    // URL PARAMETER SEARCH
+  const params = new URLSearchParams(window.location.search);
+  const urlKeyword = params.get("search");
+
+  if (urlKeyword && searchBox) {
+    searchBox.value = urlKeyword;
+    applyFilter();
+  }
+
   // APPLY FILTER
-  // =====================
   function applyFilter() {
-    const keyword = (searchBox?.value || "").toLowerCase();
+    const keyword = (searchBox?.value || "").toLowerCase().trim();
 
     cards.forEach(card => {
       const category = (card.dataset.category || "").toLowerCase();
       const name = (card.dataset.name || "").toLowerCase();
+      const id = (card.dataset.id || "").toLowerCase();
       const tags = (card.dataset.tags || "").toLowerCase();
 
       const matchFilter =
@@ -1074,19 +1292,19 @@ function initAfterLoad() {
         tags.includes(currentFilter);
 
       const matchSearch =
+        keyword === "" ||
         name.includes(keyword) ||
+        id.includes(keyword) ||
         tags.includes(keyword);
 
-      card.style.display = (matchFilter && matchSearch) ? "block" : "none";
+      // Pakai "flex" agar susunan gambar, harga, dan tombol tetap rapi
+      card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
     });
   }
 
-  
-
-  // =====================
-  // MODAL CLOSE
-  // =====================
+  // MODAL CLOSE (Jika masih dipakai)
   function closeModal() {
+    if (!modal) return;
     modal.style.display = "none";
     const container = document.getElementById("checkout-container");
     if (container) container.innerHTML = "";
@@ -1094,71 +1312,36 @@ function initAfterLoad() {
 
   if (closeBtn) closeBtn.onclick = closeModal;
 
-  modal.addEventListener("click", (e) => {
-    if (!e.target.closest(".modal-content")) {
-      closeModal();
-    }
-  });
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (!e.target.closest(".modal-content")) {
+        closeModal();
+      }
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
   });
 }
 
-
 // =====================
-// OPEN MODAL FUNCTION (UNCHANGED)
-// =====================
-function openModal(card) {
-  const modal = document.getElementById("modal");
-  const container = document.getElementById("checkout-container");
-
-  container.innerHTML = `
-    <iframe 
-      src="${card.dataset.link}" 
-      style="width:100%; height:100%; border:0;"
-      allowfullscreen
-      allowpaymentrequest
-      scrolling="yes"
-      data-hide-merchant-logo="true" 
-      data-hide-product-images="true" 
-      data-hide-header="true" 
-      data-hide-badge-secure="true" 
-      data-hide-language="true" 
-      data-hide-desc-product="true"
-    ></iframe>
-  `;
-
-  modal.style.display = "block";
-
-  setTimeout(() => {
-    const oldScript = document.querySelector('script[src*="mayarEmbed"]');
-    if (oldScript) oldScript.remove();
-
-    const script = document.createElement("script");
-    script.src = "https://mayarembed.r2.mayar.id/mayarEmbed.min.js";
-    script.async = true;
-    document.body.appendChild(script);
-  }, 100);
-}
-
-
-// =====================
-// ABOUT MODAL (UNCHANGED)
+// ABOUT MODAL
 // =====================
 const aboutModal = document.getElementById("aboutModal");
 const aboutClose = document.querySelector(".about-close");
 const aboutBtn = document.getElementById("aboutBtn");
 
-if (aboutBtn) {
+if (aboutBtn && aboutModal) {
   aboutBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    document.getElementById("sidebar").classList.remove("active");
-    document.getElementById("aboutModal").style.display = "block";
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) sidebar.classList.remove("active");
+    aboutModal.style.display = "block";
   });
 }
 
-if (aboutClose) {
+if (aboutClose && aboutModal) {
   aboutClose.onclick = () => {
     aboutModal.style.display = "none";
   };
@@ -1173,12 +1356,60 @@ if (aboutModal) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
+  if (e.key === "Escape" && aboutModal) {
     aboutModal.style.display = "none";
   }
 });
 
+
+// =====================
+// WELCOME DRIVE VIDEO POPUP (WITH THUMBNAIL)
+// =====================
+window.addEventListener("load", () => {
+  const welcomeModal = document.getElementById("sbWelcomeModal");
+  const welcomeClose = document.getElementById("sbWelcomeClose");
+  const welcomeMedia = document.getElementById("sbWelcomeMedia");
+
+  // Simpan HTML thumbnail awal agar bisa dikembalikan jika modal dibuka ulang
+  const initialThumbHTML = welcomeMedia ? welcomeMedia.innerHTML : "";
+
+  // Muncul otomatis 1x per sesi browser
+  if (welcomeModal && !sessionStorage.getItem("sbPopupSeen")) {
+    welcomeModal.style.display = "flex";
+  }
+
+  // Saat thumbnail diklik, ubah menjadi iframe Google Drive
+  if (welcomeMedia) {
+    welcomeMedia.addEventListener("click", () => {
+      const videoUrl = welcomeMedia.getAttribute("data-video");
+      if (videoUrl && !welcomeMedia.querySelector("iframe")) {
+        welcomeMedia.innerHTML = `<iframe class="sb-welcome-iframe" src="${videoUrl}" allow="autoplay" allowfullscreen></iframe>`;
+      }
+    });
+  }
+
+  function closeWelcomePopup() {
+    if (!welcomeModal) return;
+    welcomeModal.style.display = "none";
+    // Reset kembali ke thumbnail agar video Drive berhenti memutar suara
+    if (welcomeMedia) welcomeMedia.innerHTML = initialThumbHTML;
+    sessionStorage.setItem("sbPopupSeen", "true");
+  }
+
+  if (welcomeClose) welcomeClose.addEventListener("click", closeWelcomePopup);
+
+  if (welcomeModal) {
+    welcomeModal.addEventListener("click", (e) => {
+      if (e.target === welcomeModal) closeWelcomePopup();
+    });
+  }
+});
+
+
+
+
 </script>
+
 
  </body>
 
