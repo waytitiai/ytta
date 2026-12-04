@@ -1320,36 +1320,86 @@ document.addEventListener("click", function(e) {
 });
 
 
-// klik tombol filter
-buttons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    buttons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+// =====================
+// INIT AFTER LOAD
+// =====================
+function initAfterLoad() {
+  const buttons = document.querySelectorAll(".filter-bar button");
+  const searchBox = document.getElementById("searchBox");
+  const modal = document.getElementById("modal");
+  const closeBtn = document.getElementById("close");
+  
+  // Ambil semua card (pastikan class ".card" sesuai dengan yang dibuat saat fetch data)
+  const cards = document.querySelectorAll(".card"); 
 
-    currentFilter = btn.dataset.filter;
-    applyFilter();
+  let currentFilter = "all";
+
+  // 1. BACA URL PARAMETER (?status=active&search=nama)
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramStatus = urlParams.get("status");
+  const paramSearch = urlParams.get("search");
+
+  if (paramStatus) {
+    currentFilter = paramStatus.toLowerCase();
+    buttons.forEach(b => {
+      b.classList.remove("active");
+      if ((b.dataset.filter || "").toLowerCase() === currentFilter) {
+        b.classList.add("active");
+      }
+    });
+  }
+
+  if (paramSearch && searchBox) {
+    searchBox.value = paramSearch;
+  }
+
+  // 2. FILTER BUTTON (Semua Model / Active / Inactive)
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      currentFilter = (btn.dataset.filter || "all").toLowerCase();
+      applyFilter();
+    });
   });
-});
 
-// search input
-searchBox.addEventListener("input", applyFilter);
+  // 3. SEARCH INPUT
+  if (searchBox) {
+    searchBox.addEventListener("input", applyFilter);
+  }
 
+  // 4. APPLY FILTER
+  function applyFilter() {
+    const keyword = (searchBox?.value || "").toLowerCase().trim();
 
+    cards.forEach(card => {
+      const category = (card.dataset.category || "").toLowerCase();
+      const name = (card.dataset.name || "").toLowerCase();
 
-// fungsi filter
-function applyFilter() {
-  const keyword = searchBox.value.toLowerCase();
+      const matchFilter =
+        currentFilter === "all" ||
+        category === currentFilter;
 
-  cards.forEach(card => {
-    const team = card.dataset.team;
-    const name = card.dataset.name.toLowerCase();
+      const matchSearch =
+        keyword === "" ||
+        name.includes(keyword);
 
-    const matchFilter = (currentFilter === "all" || team === currentFilter);
-    const matchSearch = name.includes(keyword);
+      card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
+    });
+  }
 
-    card.style.display = (matchFilter && matchSearch) ? "block" : "none";
-  });
+  // 5. FUNGSI TUTUP MODAL (Kalau sebelumnya ada di dalam initAfterLoad)
+  if (closeBtn && modal) {
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+  }
+
+  // Jalankan filter sekali di awal (untuk mengeksekusi parameter URL jika ada)
+  applyFilter();
 }
+
 
 
 
