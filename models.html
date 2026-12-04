@@ -1320,25 +1320,6 @@ document.addEventListener("click", function(e) {
 });
 
 
-// =====================
-// INIT AFTER LOAD
-// =====================
-function initAfterLoad() {
-  const buttons = document.querySelectorAll(".filter-bar button");
-  const searchBox = document.getElementById("searchBox");
-  const modal = document.getElementById("modal");
-  const closeBtn = document.getElementById("close");
-
-  let currentFilter = "all";
-
-// =====================
-// FILTER & SEARCH
-// =====================
-const buttons = document.querySelectorAll(".filter-bar button");
-const searchBox = document.getElementById("searchBox");
-
-let currentFilter = "all";
-
 // klik tombol filter
 buttons.forEach(btn => {
   btn.addEventListener("click", () => {
