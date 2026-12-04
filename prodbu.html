@@ -1249,7 +1249,7 @@ function initAfterLoad() {
   const modal = document.getElementById("modal");
   const closeBtn = document.getElementById("close");
 
-  let currentFilter = "terbaru";
+  let currentFilter = "Terbaru";
 
   // FILTER BUTTON
   buttons.forEach(btn => {
@@ -1257,7 +1257,7 @@ function initAfterLoad() {
       buttons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
 
-      currentFilter = (btn.dataset.filter || "terbaru").toLowerCase();
+      currentFilter = (btn.dataset.filter || "Terbaru").toLowerCase();
       applyFilter();
     });
   });
@@ -1287,7 +1287,7 @@ function initAfterLoad() {
       const tags = (card.dataset.tags || "").toLowerCase();
 
       const matchFilter =
-        currentFilter === "terbaru" ||
+        currentFilter === "Terbaru" ||
         category === currentFilter ||
         tags.includes(currentFilter);
 
