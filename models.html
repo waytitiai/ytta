@@ -1321,66 +1321,66 @@ document.addEventListener("click", function(e) {
 
 
 
+
  // =====================
- // FILTER & SEARCH
+ // INIT AFTER LOAD
  // =====================
-const buttons = document.querySelectorAll(".filter-bar button");
-const searchBox = document.getElementById("searchBox");
+function initAfterLoad() {
+  const buttons = document.querySelectorAll(".filter-bar button");
+  const searchBox = document.getElementById("searchBox");
 
-let currentFilter = "all";
+  let currentFilter = "all";
 
-// klik tombol filter
-buttons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    buttons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+  // FILTER BUTTON
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
 
-    currentFilter = btn.dataset.filter;
-    applyFilter();
+      currentFilter = (btn.dataset.filter || "all").toLowerCase();
+      applyFilter();
+    });
   });
-});
 
-// search input
-searchBox.addEventListener("input", applyFilter);
-
-
-// =====================
-// URL PARAMETER SEARCH
-// =====================
-document.addEventListener("DOMContentLoaded", () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlKeyword = urlParams.get("search");
-
-  if (urlKeyword !== null) {
-    searchBox.value = urlKeyword;
+  // SEARCH INPUT
+  if (searchBox) {
+    searchBox.addEventListener("input", applyFilter);
   }
 
+  // URL PARAMETER SEARCH
+  const params = new URLSearchParams(window.location.search);
+  const urlKeyword = params.get("search");
+
+  if (urlKeyword !== null && searchBox) {
+    searchBox.value = urlKeyword;
+    applyFilter();
+  }
+
+  // APPLY FILTER
+  function applyFilter() {
+    const keyword = (searchBox?.value || "").toLowerCase().trim();
+
+    cards.forEach(card => {
+      const team = (card.dataset.team || "").toLowerCase();
+      const name = (card.dataset.name || "").toLowerCase();
+
+      const matchFilter =
+        currentFilter === "all" ||
+        team === currentFilter;
+
+      const matchSearch =
+        keyword === "" ||
+        name.includes(keyword);
+
+      card.style.display =
+        (matchFilter && matchSearch) ? "block" : "none";
+    });
+  }
+
+  // FILTER AWAL
   applyFilter();
-});
-
-
-// =====================
-// FUNGSI FILTER
-// =====================
-function applyFilter() {
-  const keyword = searchBox.value.toLowerCase().trim();
-
-  cards.forEach(card => {
-    const team = card.dataset.team;
-    const name = card.dataset.name.toLowerCase();
-
-    const matchFilter = (
-      currentFilter === "all" || team === currentFilter
-    );
-
-    const matchSearch = name.includes(keyword);
-
-    card.style.display = (matchFilter && matchSearch) ? "block" : "none";
-  });
 }
 
-// Jalankan filter saat halaman pertama kali dibuka
-applyFilter();
 
 
 
