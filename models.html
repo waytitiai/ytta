@@ -445,7 +445,7 @@ p {
   z-index: 2;
 }
 
-#searchBox {
+# {
   padding: 10px 15px;
   border-radius: 20px;
   border: 1px solid #ddd;
@@ -1321,50 +1321,103 @@ document.addEventListener("click", function(e) {
 
 
 // =====================
-// FILTER & SEARCH
+// INIT AFTER LOAD
 // =====================
-const buttons = document.querySelectorAll(".filter-bar button");
-const searchBox = document.getElementById("searchBox");
+function initAfterLoad() {
+  const buttons = document.querySelectorAll(".filter-bar button");
+  const searchBox = document.getElementById("searchBox");
+  const modal = document.getElementById("modal");
+  const closeBtn = document.getElementById("close");
 
-let currentFilter = "all";
+  let currentFilter = "all";
 
-// klik tombol filter
-buttons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    buttons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+  // 1. BACA URL PARAMETER SAAT HALAMAN DIMUAT
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramStatus = urlParams.get("status"); // contoh: ?status=active
+  const paramSearch = urlParams.get("q");      // contoh: ?q=nama
 
-    currentFilter = btn.dataset.filter;
-    applyFilter();
+  // Set nilai awal filter status dari URL (jika ada)
+  if (paramStatus) {
+    currentFilter = paramStatus.toLowerCase();
+    buttons.forEach(b => {
+      b.classList.remove("active");
+      if ((b.dataset.filter || "").toLowerCase() === currentFilter) {
+        b.classList.add("active");
+      }
+    });
+  }
+
+  // Set nilai awal search box dari URL (jika ada)
+  if (paramSearch && searchBox) {
+    searchBox.value = paramSearch;
+  }
+
+  // 2. FILTER BUTTON
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      currentFilter = (btn.dataset.filter || "all").toLowerCase();
+      updateURL(); // Update URL di address bar
+      applyFilter();
+    });
   });
-});
 
-// search input
-searchBox.addEventListener("input", applyFilter);
+  // 3. SEARCH INPUT
+  if (searchBox) {
+    searchBox.addEventListener("input", () => {
+      updateURL(); // Update URL di address bar
+      applyFilter();
+    });
+  }
 
-// URL PARAMETER SEARCH
-const params = new URLSearchParams(window.location.search);
-const urlKeyword = params.get("search");
+  // FUNGSI UPDATE URL (Opsional: agar URL berubah dinamis saat diklik)
+  function updateURL() {
+    const url = new URL(window.location);
+    
+    if (currentFilter && currentFilter !== "all") {
+      url.searchParams.set("status", currentFilter);
+    } else {
+      url.searchParams.delete("status");
+    }
 
-if (urlKeyword) {
-  searchBox.value = urlKeyword;
+    const keyword = (searchBox?.value || "").trim();
+    if (keyword) {
+      url.searchParams.set("q", keyword);
+    } else {
+      url.searchParams.delete("q");
+    }
+
+    window.history.replaceState({}, "", url);
+  }
+
+  // 4. APPLY FILTER
+  function applyFilter() {
+    const keyword = (searchBox?.value || "").toLowerCase().trim();
+
+    cards.forEach(card => {
+      const category = (card.dataset.category || "").toLowerCase();
+      const name = (card.dataset.name || "").toLowerCase();
+
+      const matchFilter =
+        currentFilter === "all" ||
+        category === currentFilter;
+
+      // Search hanya berdasarkan nama
+      const matchSearch =
+        keyword === "" ||
+        name.includes(keyword);
+
+      // Pakai "flex" agar susunan gambar, harga, dan tombol tetap rapi
+      card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
+    });
+  }
+
+  // 5. JALANKAN FILTER PERTAMA KALI (untuk menerapkan param dari URL)
   applyFilter();
 }
 
-// fungsi filter
-function applyFilter() {
-  const keyword = searchBox.value.toLowerCase();
-
-  cards.forEach(card => {
-    const team = card.dataset.team;
-    const name = card.dataset.name.toLowerCase();
-
-    const matchFilter = (currentFilter === "all" || team === currentFilter);
-    const matchSearch = name.includes(keyword);
-
-    card.style.display = (matchFilter && matchSearch) ? "block" : "none";
-  });
-}
 
 
 // =====================
