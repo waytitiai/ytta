@@ -1257,7 +1257,7 @@ function initAfterLoad() {
       buttons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
 
-      currentFilter = (btn.dataset.filter || "all").toLowerCase();
+      currentFilter = (btn.dataset.filter || "terbaru").toLowerCase();
       applyFilter();
     });
   });
@@ -1287,7 +1287,7 @@ function initAfterLoad() {
       const tags = (card.dataset.tags || "").toLowerCase();
 
       const matchFilter =
-        currentFilter === "all" ||
+        currentFilter === "terbaru" ||
         category === currentFilter ||
         tags.includes(currentFilter);
 
