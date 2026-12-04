@@ -1320,9 +1320,10 @@ document.addEventListener("click", function(e) {
 });
 
 
-// =====================
-// FILTER & SEARCH
-// =====================
+
+ // =====================
+ // FILTER & SEARCH
+ // =====================
 const buttons = document.querySelectorAll(".filter-bar button");
 const searchBox = document.getElementById("searchBox");
 
@@ -1342,20 +1343,39 @@ buttons.forEach(btn => {
 // search input
 searchBox.addEventListener("input", applyFilter);
 
-// fungsi filter
+// =====================
+// URL PARAMETER SEARCH
+// =====================
+const urlParams = new URLSearchParams(window.location.search);
+const urlKeyword = urlParams.get("search");
+
+if (urlKeyword !== null) {
+  searchBox.value = urlKeyword;
+}
+
+// =====================
+// FUNGSI FILTER
+// =====================
 function applyFilter() {
-  const keyword = searchBox.value.toLowerCase();
+  const keyword = searchBox.value.toLowerCase().trim();
 
   cards.forEach(card => {
     const team = card.dataset.team;
     const name = card.dataset.name.toLowerCase();
 
-    const matchFilter = (currentFilter === "all" || team === currentFilter);
+    const matchFilter = (
+      currentFilter === "all" || team === currentFilter
+    );
+
     const matchSearch = name.includes(keyword);
 
     card.style.display = (matchFilter && matchSearch) ? "block" : "none";
   });
 }
+
+// Jalankan filter saat halaman pertama kali dibuka
+applyFilter();
+
 
 
 
