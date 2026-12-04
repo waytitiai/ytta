@@ -1249,7 +1249,15 @@ function initAfterLoad() {
   const modal = document.getElementById("modal");
   const closeBtn = document.getElementById("close");
 
-  let currentFilter = "all";
+  let currentFilter = "terbaru";
+
+// DEFAULT FILTER: TERBARU
+buttons.forEach(btn => {
+  btn.classList.toggle(
+    "active",
+    (btn.dataset.filter || "").toLowerCase() === "terbaru"
+  );
+});
 
   // FILTER BUTTON
   buttons.forEach(btn => {
