@@ -1342,14 +1342,14 @@ buttons.forEach(btn => {
 // search input
 searchBox.addEventListener("input", applyFilter);
 
-  // URL PARAMETER SEARCH
-  const params = new URLSearchParams(window.location.search);
-  const urlKeyword = params.get("search");
+// URL PARAMETER SEARCH
+const params = new URLSearchParams(window.location.search);
+const urlKeyword = params.get("search");
 
-  if (urlKeyword && searchBox) {
-    searchBox.value = urlKeyword;
-    applyFilter();
-  }  
+if (urlKeyword) {
+  searchBox.value = urlKeyword;
+  applyFilter();
+}
 
 // fungsi filter
 function applyFilter() {
