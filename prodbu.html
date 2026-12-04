@@ -1267,6 +1267,15 @@ function initAfterLoad() {
     searchBox.addEventListener("input", applyFilter);
   }
 
+    // URL PARAMETER SEARCH
+  const params = new URLSearchParams(window.location.search);
+  const urlKeyword = params.get("search");
+
+  if (urlKeyword && searchBox) {
+    searchBox.value = urlKeyword;
+    applyFilter();
+  }
+
   // APPLY FILTER
   function applyFilter() {
     const keyword = (searchBox?.value || "").toLowerCase().trim();
