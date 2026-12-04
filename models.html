@@ -1331,56 +1331,44 @@ function initAfterLoad() {
 
   let currentFilter = "all";
 
-  // FILTER BUTTON
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+// =====================
+// FILTER & SEARCH
+// =====================
+const buttons = document.querySelectorAll(".filter-bar button");
+const searchBox = document.getElementById("searchBox");
 
-      currentFilter = (btn.dataset.filter || "all").toLowerCase();
-      applyFilter();
-    });
+let currentFilter = "all";
+
+// klik tombol filter
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    currentFilter = btn.dataset.filter;
+    applyFilter();
   });
+});
 
-  // SEARCH INPUT
-  if (searchBox) {
-    searchBox.addEventListener("input", applyFilter);
-  }
+// search input
+searchBox.addEventListener("input", applyFilter);
 
-  // URL PARAMETER SEARCH
-const params = new URLSearchParams(window.location.search);
-const urlKeyword = params.get("search");
 
-if (urlKeyword) {
-  searchBox.value = urlKeyword;
-  applyFilter();
+
+// fungsi filter
+function applyFilter() {
+  const keyword = searchBox.value.toLowerCase();
+
+  cards.forEach(card => {
+    const team = card.dataset.team;
+    const name = card.dataset.name.toLowerCase();
+
+    const matchFilter = (currentFilter === "all" || team === currentFilter);
+    const matchSearch = name.includes(keyword);
+
+    card.style.display = (matchFilter && matchSearch) ? "block" : "none";
+  });
 }
-
-  // APPLY FILTER
-  function applyFilter() {
-    const keyword = (searchBox?.value || "").toLowerCase().trim();
-
-    cards.forEach(card => {
-      const category = (card.dataset.category || "").toLowerCase();
-      const name = (card.dataset.name || "").toLowerCase();
-      const id = (card.dataset.id || "").toLowerCase();
-      const tags = (card.dataset.tags || "").toLowerCase();
-
-      const matchFilter =
-        currentFilter === "all" ||
-        category === currentFilter ||
-        tags.includes(currentFilter);
-
-      const matchSearch =
-        keyword === "" ||
-        name.includes(keyword) ||
-        id.includes(keyword) ||
-        tags.includes(keyword);
-
-      // Pakai "flex" agar susunan gambar, harga, dan tombol tetap rapi
-      card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
-    });
-  }
 
 
 
