@@ -1343,15 +1343,21 @@ buttons.forEach(btn => {
 // search input
 searchBox.addEventListener("input", applyFilter);
 
+
 // =====================
 // URL PARAMETER SEARCH
 // =====================
-const urlParams = new URLSearchParams(window.location.search);
-const urlKeyword = urlParams.get("search");
+document.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlKeyword = urlParams.get("search");
 
-if (urlKeyword !== null) {
-  searchBox.value = urlKeyword;
-}
+  if (urlKeyword !== null) {
+    searchBox.value = urlKeyword;
+  }
+
+  applyFilter();
+});
+
 
 // =====================
 // FUNGSI FILTER
