@@ -1260,15 +1260,21 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
   </div>
 </div>
 
-<!-- SCRIPT -->
+
 <script>
 
+// =====================
+// TOPBAR SCROLL
+// =====================
 window.addEventListener("scroll", function () {
   const topbar = document.querySelector(".topbar");
-  if (window.scrollY > 10) {
-    topbar.classList.add("scrolled");
-  } else {
-    topbar.classList.remove("scrolled");
+
+  if (topbar) {
+    if (window.scrollY > 10) {
+      topbar.classList.add("scrolled");
+    } else {
+      topbar.classList.remove("scrolled");
+    }
   }
 });
 
@@ -1276,12 +1282,13 @@ function toggleMenu() {
   document.getElementById("sidebar").classList.toggle("active");
 }
 
+
 // =====================
 // LOAD DATA FROM SHEET
 // =====================
 const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxSFg07c0hg4BKKKw1EkhGcrEcZYtTue0X-ySjDIeu9j3xOevlBqn_L-VX8vhii9hclAZAIWMf8iNb/pub?gid=502386963&single=true&output=csv";
 
-let cards = []; // 🔥 global biar bisa dipakai filter
+let cards = [];
 
 fetch(sheetURL)
   .then(res => res.text())
@@ -1298,8 +1305,15 @@ fetch(sheetURL)
 
     document.querySelector(".model-grid").innerHTML = html;
 
-    // 🔥 update cards setelah inject
+    // Ambil card setelah HTML selesai dimasukkan
     cards = document.querySelectorAll(".model-link");
+
+    // 🔥 JALANKAN FILTER SETELAH CARD TERSEDIA
+    initAfterLoad();
+
+  })
+  .catch(error => {
+    console.error("Gagal memuat data model:", error);
   });
 
 
@@ -1310,9 +1324,11 @@ document.getElementById("close").onclick = () => {
   document.getElementById("modal").style.display = "none";
 };
 
-// 🔥 EVENT DELEGATION (AMAN UNTUK DATA DINAMIS)
+
+// EVENT DELEGATION
 document.addEventListener("click", function(e) {
   const card = e.target.closest(".model-link");
+
   if (card) {
     e.preventDefault();
     openModal(card);
@@ -1320,12 +1336,11 @@ document.addEventListener("click", function(e) {
 });
 
 
-
-
- // =====================
- // INIT AFTER LOAD
- // =====================
+// =====================
+// FILTER & SEARCH
+// =====================
 function initAfterLoad() {
+
   const buttons = document.querySelectorAll(".filter-bar button");
   const searchBox = document.getElementById("searchBox");
 
@@ -1334,18 +1349,22 @@ function initAfterLoad() {
   // FILTER BUTTON
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
+
       buttons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
 
       currentFilter = (btn.dataset.filter || "all").toLowerCase();
+
       applyFilter();
     });
   });
+
 
   // SEARCH INPUT
   if (searchBox) {
     searchBox.addEventListener("input", applyFilter);
   }
+
 
   // URL PARAMETER SEARCH
   const params = new URLSearchParams(window.location.search);
@@ -1353,14 +1372,16 @@ function initAfterLoad() {
 
   if (urlKeyword !== null && searchBox) {
     searchBox.value = urlKeyword;
-    applyFilter();
   }
+
 
   // APPLY FILTER
   function applyFilter() {
+
     const keyword = (searchBox?.value || "").toLowerCase().trim();
 
     cards.forEach(card => {
+
       const team = (card.dataset.team || "").toLowerCase();
       const name = (card.dataset.name || "").toLowerCase();
 
@@ -1374,34 +1395,41 @@ function initAfterLoad() {
 
       card.style.display =
         (matchFilter && matchSearch) ? "block" : "none";
+
     });
   }
 
+
   // FILTER AWAL
   applyFilter();
+
 }
-
-
-
 
 
 // =====================
 // MODAL INTERACTION
 // =====================
 window.addEventListener("click", function(e) {
+
   const modal = document.getElementById("modal");
+
   if (e.target.id === "modal") {
     modal.style.display = "none";
   }
+
 });
 
 document.addEventListener("keydown", function(e) {
+
   if (e.key === "Escape") {
     document.getElementById("modal").style.display = "none";
   }
+
 });
 
+
 function openModal(card) {
+
   const bg = document.getElementById("m-bg2");
 
   bg.style.opacity = "1";
@@ -1412,6 +1440,7 @@ function openModal(card) {
   document.getElementById("m-status").innerText = card.dataset.status;
 
   document.getElementById("modal").style.display = "flex";
+
 }
 
 
@@ -1423,34 +1452,49 @@ const aboutClose = document.querySelector(".about-close");
 const aboutBtn = document.getElementById("aboutBtn");
 
 if (aboutBtn) {
+
   aboutBtn.addEventListener("click", (e) => {
+
     e.preventDefault();
+
     document.getElementById("sidebar").classList.remove("active");
+
     document.getElementById("aboutModal").style.display = "block";
+
   });
+
 }
 
 if (aboutClose) {
+
   aboutClose.onclick = () => {
     aboutModal.style.display = "none";
   };
+
 }
 
 if (aboutModal) {
+
   aboutModal.addEventListener("click", (e) => {
+
     if (!e.target.closest(".about-content")) {
       aboutModal.style.display = "none";
     }
+
   });
+
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
+
+  if (e.key === "Escape" && aboutModal) {
     aboutModal.style.display = "none";
   }
+
 });
 
 </script>
+
 
  </body>
 </html>
