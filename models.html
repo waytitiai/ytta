@@ -1191,29 +1191,31 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
   </div>
 
   
-  <div class="modal-action">
-
+  
+<div class="modal-action">
   <a href="https://javai.myr.id/m/bacolpedia-gallery-access"
      class="subscribe-btn"
-     target="_blank"
-     rel="noopener noreferrer">
-    SUBSCRIBE
+     id="subscribeBtn"
+     target="_blank">
+    SUBSCRIBE GALLERY
   </a>
 
   <a href="https://forms.gle/4Q1fZkFDQ5CSNXMx6"
      class="subscribe-btn alt"
-     target="_blank"
-     rel="noopener noreferrer">
+     id="orderBtn"
+     target="_blank">
     PERSONAL ORDER
   </a>
 
   <a href="#"
-     id="productsBtn"
      class="subscribe-btn"
+     id="productsBtn"
      target="_blank"
      rel="noopener noreferrer">
-    PRODUCTS
+    EXPLORE PRODUCTS
   </a>
+</div>
+
 
 </div>
 
@@ -1450,14 +1452,22 @@ document.addEventListener("keydown", function(e) {
 // =====================
 function openModal(card) {
 
-  const bg = document.getElementById("m-bg2");
+  
+const modelName = card.dataset.name;
 
-  bg.style.opacity = "1";
-  bg.style.backgroundImage = `url(${card.dataset.img2})`;
+document.getElementById("subscribeBtn").textContent =
+  "SUBSCRIBE GALLERY — " + modelName;
 
-  document.getElementById("m-name").innerText = card.dataset.name;
-  document.getElementById("m-info").innerText = card.dataset.info + " Galleries";
-  document.getElementById("m-status").innerText = card.dataset.status;
+document.getElementById("orderBtn").textContent =
+  "PERSONAL ORDER — " + modelName;
+
+document.getElementById("productsBtn").textContent =
+  "EXPLORE PRODUCTS — " + modelName;
+
+document.getElementById("productsBtn").href =
+  "https://waytitiai.github.io/ytta/products.html?search=" +
+  encodeURIComponent(modelName);
+
 
   // =====================
   // DYNAMIC PRODUCTS LINK
