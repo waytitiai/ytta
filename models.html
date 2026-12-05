@@ -1192,14 +1192,30 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 
   
   <div class="modal-action">
-    <a href="https://javai.myr.id/m/bacolpedia-gallery-access" class="subscribe-btn" target="_blank">
-      SUBSCRIBE
-    </a>
 
-    <a href="https://forms.gle/4Q1fZkFDQ5CSNXMx6" class="subscribe-btn alt" target="_blank">
-      PERSONAL ORDER
-    </a>
-  </div>
+  <a href="https://javai.myr.id/m/bacolpedia-gallery-access"
+     class="subscribe-btn"
+     target="_blank"
+     rel="noopener noreferrer">
+    SUBSCRIBE
+  </a>
+
+  <a href="https://forms.gle/4Q1fZkFDQ5CSNXMx6"
+     class="subscribe-btn alt"
+     target="_blank"
+     rel="noopener noreferrer">
+    PERSONAL ORDER
+  </a>
+
+  <a href="#"
+     id="productsBtn"
+     class="subscribe-btn"
+     target="_blank"
+     rel="noopener noreferrer">
+    PRODUCTS
+  </a>
+
+</div>
 
 </div>
 
@@ -1261,6 +1277,7 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 </div>
 
 
+
 <script>
 
 // =====================
@@ -1308,7 +1325,7 @@ fetch(sheetURL)
     // Ambil card setelah HTML selesai dimasukkan
     cards = document.querySelectorAll(".model-link");
 
-    // 🔥 JALANKAN FILTER SETELAH CARD TERSEDIA
+    // Jalankan filter setelah card tersedia
     initAfterLoad();
 
   })
@@ -1428,6 +1445,9 @@ document.addEventListener("keydown", function(e) {
 });
 
 
+// =====================
+// OPEN MODEL MODAL
+// =====================
 function openModal(card) {
 
   const bg = document.getElementById("m-bg2");
@@ -1438,6 +1458,19 @@ function openModal(card) {
   document.getElementById("m-name").innerText = card.dataset.name;
   document.getElementById("m-info").innerText = card.dataset.info + " Galleries";
   document.getElementById("m-status").innerText = card.dataset.status;
+
+  // =====================
+  // DYNAMIC PRODUCTS LINK
+  // =====================
+  const productsBtn = document.getElementById("productsBtn");
+
+  if (productsBtn) {
+    const modelName = card.dataset.name;
+
+    productsBtn.href =
+      "https://waytitiai.github.io/ytta/products.html?search=" +
+      encodeURIComponent(modelName);
+  }
 
   document.getElementById("modal").style.display = "flex";
 
@@ -1494,6 +1527,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 </script>
+
 
 
  </body>
