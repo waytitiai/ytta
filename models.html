@@ -1450,41 +1450,48 @@ document.addEventListener("keydown", function(e) {
 // =====================
 // OPEN MODEL MODAL
 // =====================
+
 function openModal(card) {
 
-  
-const modelName = card.dataset.name;
+  // =====================
+  // DATA MODAL MODEL
+  // =====================
+  const bg = document.getElementById("m-bg2");
 
-document.getElementById("subscribeBtn").textContent =
-  "SUBSCRIBE GALLERY — " + modelName;
+  bg.style.opacity = "1";
+  bg.style.backgroundImage = `url(${card.dataset.img2})`;
 
-document.getElementById("orderBtn").textContent =
-  "PERSONAL ORDER — " + modelName;
-
-document.getElementById("productsBtn").textContent =
-  "EXPLORE PRODUCTS — " + modelName;
-
-document.getElementById("productsBtn").href =
-  "https://waytitiai.github.io/ytta/products.html?search=" +
-  encodeURIComponent(modelName);
+  document.getElementById("m-name").innerText = card.dataset.name;
+  document.getElementById("m-info").innerText = card.dataset.info + " Galleries";
+  document.getElementById("m-status").innerText = card.dataset.status;
 
 
   // =====================
-  // DYNAMIC PRODUCTS LINK
+  // BUTTON MARKETING
   // =====================
-  const productsBtn = document.getElementById("productsBtn");
+  const modelName = card.dataset.name;
 
-  if (productsBtn) {
-    const modelName = card.dataset.name;
+  document.getElementById("subscribeBtn").textContent =
+    "SUBSCRIBE GALLERY — " + modelName;
 
-    productsBtn.href =
-      "https://waytitiai.github.io/ytta/products.html?search=" +
-      encodeURIComponent(modelName);
-  }
+  document.getElementById("orderBtn").textContent =
+    "PERSONAL ORDER — " + modelName;
 
+  document.getElementById("productsBtn").textContent =
+    "EXPLORE PRODUCTS — " + modelName;
+
+  document.getElementById("productsBtn").href =
+    "https://waytitiai.github.io/ytta/products.html?search=" +
+    encodeURIComponent(modelName);
+
+
+  // =====================
+  // SHOW MODAL
+  // =====================
   document.getElementById("modal").style.display = "flex";
 
 }
+
 
 
 // =====================
