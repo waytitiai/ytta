@@ -1358,47 +1358,66 @@ document.addEventListener("click", function(e) {
 // =====================
 // FILTER & SEARCH
 // =====================
-function initAfterLoad() {
-  const buttons = document.querySelectorAll(".filter-bar button");
-  const searchBox = document.getElementById("searchBox");
-  const items = document.querySelectorAll(".model-link");
+(function setupYTTAModelFilter() {
+  const grid = document.querySelector(".model-grid");
+  const filterBar = document.querySelector(".filter-bar");
+  const searchBox = document.querySelector(".filter-bar input, #searchBox");
 
-  // 1. BACA URL PARAMETER SAAT HALAMAN DIBUKA
+  if (!filterBar) return;
+
+  // 1. BACA URL PARAMETER (?status=...&search=...)
   const urlParams = new URLSearchParams(window.location.search);
   const paramStatus = (urlParams.get("status") || "").toLowerCase().trim();
-  // Mendukung parameter ?search= maupun ?q=
   const paramSearch = urlParams.get("search") || urlParams.get("q") || "";
 
-  // JIKA ADA PARAMETER DI URL PAKAI ITU, JIKA TIDAK ADA DEFAULT KE "active"
+  // Default awal ke "active" jika tidak ada parameter ?status= di URL
   let currentFilter = paramStatus ? paramStatus : "active";
 
-  // Isi searchBox jika ada parameter pencarian di URL
   if (searchBox && paramSearch) {
     searchBox.value = paramSearch;
   }
 
-  // 2. SESUAIKAN TAMPILAN TOMBOL AKTIF & PASANG EVENT KLIK
-  buttons.forEach(btn => {
-    const filterValue = (btn.dataset.filter || "").toLowerCase().trim();
-    
-    // Cocokkan tombol aktif dengan currentFilter (baik dari URL maupun default "active")
-    if (filterValue === currentFilter) {
-      btn.classList.add("active");
-    } else {
-      btn.classList.remove("active");
-    }
+  // Helper: Deteksi maksud tombol dari teks atau atributnya
+  function getIntent(btn) {
+    const text = (btn.dataset.filter || btn.dataset.status || btn.textContent || "").toLowerCase().trim();
+    if (text.includes("semua") || text === "all") return "all";
+    if (text.includes("inactive") || text.includes("non active") || text.includes("nonaktip")) return "inactive";
+    if (text.includes("active")) return "active";
+    return "all";
+  }
 
-    btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+  // 2. BERSIHKAN EVENT LAMA PADA TOMBOL & PASANG EVENT BARU
+  const oldButtons = filterBar.querySelectorAll("button");
+  const cleanButtons = [];
 
-      currentFilter = (btn.dataset.filter || "all").toLowerCase().trim();
+  oldButtons.forEach(oldBtn => {
+    // Kloning tombol untuk menghapus listener/onclick lama yang bikin bentrok
+    const newBtn = oldBtn.cloneNode(true);
+    newBtn.removeAttribute("onclick");
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+    cleanButtons.push(newBtn);
+
+    newBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      currentFilter = getIntent(newBtn);
+      updateButtonUI();
       updateURL();
       applyFilter();
     });
   });
 
-  // EVENT SEARCH BOX
+  // 3. NYALAKAN WARNA MERAH (.active) SESUAI FILTER SAAT INI
+  function updateButtonUI() {
+    cleanButtons.forEach(btn => {
+      if (getIntent(btn) === currentFilter) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+  }
+
+  // 4. EVENT PENCARIAN
   if (searchBox) {
     searchBox.addEventListener("input", () => {
       updateURL();
@@ -1406,46 +1425,55 @@ function initAfterLoad() {
     });
   }
 
-  // 3. FUNGSI UPDATE URL SECARA REAL-TIME (TANPA RELOAD)
+  // 5. UPDATE URL TANPA RELOAD
   function updateURL() {
     const params = new URLSearchParams();
-    
-    // Simpan status di URL (opsional: jika default "active" dan kosong, URL tetap bersih)
     if (currentFilter && currentFilter !== "active") {
       params.set("status", currentFilter);
     }
-    
     const keyword = (searchBox?.value || "").trim();
     if (keyword) {
       params.set("search", keyword);
     }
-
-    const queryString = params.toString();
-    const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
+    const qs = params.toString();
+    const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState({}, "", newUrl);
   }
 
-  // 4. FUNGSI UTAMA FILTER
+  // 6. FUNGSI UTAMA FILTERING CARD
   function applyFilter() {
+    const items = document.querySelectorAll(".model-link");
     const keyword = (searchBox?.value || "").toLowerCase().trim();
 
     items.forEach(item => {
-      const rawStatus = (item.dataset.status || "").toLowerCase().trim();
+      const team = (item.dataset.team || "").toLowerCase().trim();
+      const status = (item.dataset.status || "").toLowerCase().trim();
       const name = (item.dataset.name || "").toLowerCase();
 
-      // Normalisasi "non active" menjadi "inactive"
-      const normalizedStatus = (rawStatus === "non active") ? "inactive" : rawStatus;
+      // Cek status model berdasarkan data-team ("aktip"/"nonaktip") maupun data-status
+      const isInactive = (team === "nonaktip" || status === "non active" || status === "inactive");
+      const itemCategory = isInactive ? "inactive" : "active";
 
-      const matchFilter = (currentFilter === "all") || (normalizedStatus === currentFilter);
+      const matchStatus = (currentFilter === "all") || (itemCategory === currentFilter);
       const matchSearch = (keyword === "") || name.includes(keyword);
 
-      item.style.display = (matchFilter && matchSearch) ? "" : "none";
+      item.style.display = (matchStatus && matchSearch) ? "block" : "none";
     });
   }
 
-  // 5. JALANKAN FILTER AWAL
+  // Jalankan UI tombol merah langsung
+  updateButtonUI();
   applyFilter();
-}
+
+  // 7. PANTAU OTOMATIS SAAT CSV SELESAI INJECT CARD KE .model-grid
+  if (grid) {
+    const observer = new MutationObserver(() => {
+      applyFilter();
+    });
+    observer.observe(grid, { childList: true });
+  }
+})();
+
 
 
 
