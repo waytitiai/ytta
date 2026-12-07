@@ -1280,6 +1280,7 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 
 
 
+
 <script>
 
 // =====================
@@ -1363,46 +1364,167 @@ function initAfterLoad() {
   const buttons = document.querySelectorAll(".filter-bar button");
   const searchBox = document.getElementById("searchBox");
 
-  let currentFilter = "all";
-
-  // FILTER BUTTON
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      currentFilter = (btn.dataset.filter || "all").toLowerCase();
-
-      applyFilter();
-    });
-  });
-
-
-  // SEARCH INPUT
-  if (searchBox) {
-    searchBox.addEventListener("input", applyFilter);
-  }
-
-
-  // URL PARAMETER SEARCH
+  // =====================
+  // BACA URL PARAMETER
+  // =====================
   const params = new URLSearchParams(window.location.search);
-  const urlKeyword = params.get("search");
 
-  if (urlKeyword !== null && searchBox) {
+  const urlStatus = (params.get("status") || "active")
+    .toLowerCase()
+    .trim();
+
+  const validFilters = ["all", "active", "inactive"];
+
+  let currentFilter = validFilters.includes(urlStatus)
+    ? urlStatus
+    : "active";
+
+  // Search dari URL
+  const urlKeyword = params.get("search") || params.get("q") || "";
+
+  if (searchBox) {
     searchBox.value = urlKeyword;
   }
 
 
+  // =====================
+  // DETEKSI FILTER BUTTON
+  // =====================
+  function getButtonFilter(btn) {
+
+    const value = (
+      btn.dataset.filter ||
+      btn.textContent ||
+      ""
+    ).toLowerCase().trim();
+
+    const normalized = value.replace(/[\s_-]/g, "");
+
+    if (normalized === "all" || normalized.includes("semua")) {
+      return "all";
+    }
+
+    if (
+      normalized.includes("inactive") ||
+      normalized.includes("nonaktif") ||
+      normalized.includes("nonaktip")
+    ) {
+      return "inactive";
+    }
+
+    if (
+      normalized.includes("active") ||
+      normalized.includes("aktip")
+    ) {
+      return "active";
+    }
+
+    return null;
+  }
+
+
+  // =====================
+  // UPDATE BUTTON UI
+  // =====================
+  function updateButtonUI() {
+
+    buttons.forEach(btn => {
+
+      const intent = getButtonFilter(btn);
+
+      btn.classList.toggle(
+        "active",
+        intent === currentFilter
+      );
+
+    });
+
+  }
+
+
+  // =====================
+  // NORMALISASI STATUS CARD
+  // =====================
+  function getCardStatus(card) {
+
+    const rawTeam = (card.dataset.team || "")
+      .toLowerCase()
+      .trim();
+
+    const normalized = rawTeam.replace(/[\s_-]/g, "");
+
+    const inactiveValues = [
+      "inactive",
+      "nonactive",
+      "nonaktif",
+      "nonaktip",
+      "false"
+    ];
+
+    if (inactiveValues.includes(normalized)) {
+      return "inactive";
+    }
+
+    return "active";
+  }
+
+
+  // =====================
+  // UPDATE URL
+  // =====================
+  function updateURL() {
+
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+
+    // Active adalah default
+    if (currentFilter === "active") {
+      params.delete("status");
+    } else {
+      params.set("status", currentFilter);
+    }
+
+    // Pertahankan parameter search/q
+    const searchKey = params.has("q") && !params.has("search")
+      ? "q"
+      : "search";
+
+    params.delete("search");
+    params.delete("q");
+
+    const keyword = (searchBox?.value || "").trim();
+
+    if (keyword) {
+      params.set(searchKey, keyword);
+    }
+
+    const query = params.toString();
+
+    const newURL = url.pathname +
+      (query ? "?" + query : "") +
+      url.hash;
+
+    window.history.replaceState({}, "", newURL);
+
+  }
+
+
+  // =====================
   // APPLY FILTER
+  // =====================
   function applyFilter() {
 
-    const keyword = (searchBox?.value || "").toLowerCase().trim();
+    const keyword = (searchBox?.value || "")
+      .toLowerCase()
+      .trim();
 
     cards.forEach(card => {
 
-      const team = (card.dataset.team || "").toLowerCase();
-      const name = (card.dataset.name || "").toLowerCase();
+      const team = getCardStatus(card);
+
+      const name = (card.dataset.name || "")
+        .toLowerCase()
+        .trim();
 
       const matchFilter =
         currentFilter === "all" ||
@@ -1416,10 +1538,53 @@ function initAfterLoad() {
         (matchFilter && matchSearch) ? "block" : "none";
 
     });
+
   }
 
 
-  // FILTER AWAL
+  // =====================
+  // FILTER BUTTON EVENT
+  // =====================
+  buttons.forEach(btn => {
+
+    btn.addEventListener("click", function(e) {
+
+      e.preventDefault();
+
+      const selectedFilter = getButtonFilter(this);
+
+      if (!selectedFilter) return;
+
+      currentFilter = selectedFilter;
+
+      updateButtonUI();
+      applyFilter();
+      updateURL();
+
+    });
+
+  });
+
+
+  // =====================
+  // SEARCH INPUT EVENT
+  // =====================
+  if (searchBox) {
+
+    searchBox.addEventListener("input", function() {
+
+      applyFilter();
+      updateURL();
+
+    });
+
+  }
+
+
+  // =====================
+  // INITIAL FILTER
+  // =====================
+  updateButtonUI();
   applyFilter();
 
 }
@@ -1450,7 +1615,6 @@ document.addEventListener("keydown", function(e) {
 // =====================
 // OPEN MODEL MODAL
 // =====================
-
 function openModal(card) {
 
   // =====================
@@ -1491,7 +1655,6 @@ function openModal(card) {
   document.getElementById("modal").style.display = "flex";
 
 }
-
 
 
 // =====================
@@ -1544,6 +1707,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 </script>
+
 
 
 
