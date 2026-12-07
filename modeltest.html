@@ -1280,6 +1280,7 @@ box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
 
 
 
+
 <script>
 
 // =====================
@@ -1358,123 +1359,235 @@ document.addEventListener("click", function(e) {
 // =====================
 // FILTER & SEARCH
 // =====================
-(function setupYTTAModelFilter() {
-  const grid = document.querySelector(".model-grid");
-  const filterBar = document.querySelector(".filter-bar");
-  const searchBox = document.querySelector(".filter-bar input, #searchBox");
+function initAfterLoad() {
 
-  if (!filterBar) return;
+  const buttons = document.querySelectorAll(".filter-bar button");
+  const searchBox = document.getElementById("searchBox");
 
-  // 1. BACA URL PARAMETER (?status=...&search=...)
-  const urlParams = new URLSearchParams(window.location.search);
-  const paramStatus = (urlParams.get("status") || "").toLowerCase().trim();
-  const paramSearch = urlParams.get("search") || urlParams.get("q") || "";
+  // =====================
+  // BACA URL PARAMETER
+  // =====================
+  const params = new URLSearchParams(window.location.search);
 
-  // Default awal ke "active" jika tidak ada parameter ?status= di URL
-  let currentFilter = paramStatus ? paramStatus : "active";
+  const urlStatus = (params.get("status") || "active")
+    .toLowerCase()
+    .trim();
 
-  if (searchBox && paramSearch) {
-    searchBox.value = paramSearch;
-  }
+  const validFilters = ["all", "active", "inactive"];
 
-  // Helper: Deteksi maksud tombol dari teks atau atributnya
-  function getIntent(btn) {
-    const text = (btn.dataset.filter || btn.dataset.status || btn.textContent || "").toLowerCase().trim();
-    if (text.includes("semua") || text === "all") return "all";
-    if (text.includes("inactive") || text.includes("non active") || text.includes("nonaktip")) return "inactive";
-    if (text.includes("active")) return "active";
-    return "all";
-  }
+  let currentFilter = validFilters.includes(urlStatus)
+    ? urlStatus
+    : "active";
 
-  // 2. BERSIHKAN EVENT LAMA PADA TOMBOL & PASANG EVENT BARU
-  const oldButtons = filterBar.querySelectorAll("button");
-  const cleanButtons = [];
+  // Search dari URL
+  const urlKeyword = params.get("search") || params.get("q") || "";
 
-  oldButtons.forEach(oldBtn => {
-    // Kloning tombol untuk menghapus listener/onclick lama yang bikin bentrok
-    const newBtn = oldBtn.cloneNode(true);
-    newBtn.removeAttribute("onclick");
-    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
-    cleanButtons.push(newBtn);
-
-    newBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      currentFilter = getIntent(newBtn);
-      updateButtonUI();
-      updateURL();
-      applyFilter();
-    });
-  });
-
-  // 3. NYALAKAN WARNA MERAH (.active) SESUAI FILTER SAAT INI
-  function updateButtonUI() {
-    cleanButtons.forEach(btn => {
-      if (getIntent(btn) === currentFilter) {
-        btn.classList.add("active");
-      } else {
-        btn.classList.remove("active");
-      }
-    });
-  }
-
-  // 4. EVENT PENCARIAN
   if (searchBox) {
-    searchBox.addEventListener("input", () => {
-      updateURL();
-      applyFilter();
-    });
+    searchBox.value = urlKeyword;
   }
 
-  // 5. UPDATE URL TANPA RELOAD
+
+  // =====================
+  // DETEKSI FILTER BUTTON
+  // =====================
+  function getButtonFilter(btn) {
+
+    const value = (
+      btn.dataset.filter ||
+      btn.textContent ||
+      ""
+    ).toLowerCase().trim();
+
+    const normalized = value.replace(/[\s_-]/g, "");
+
+    if (normalized === "all" || normalized.includes("semua")) {
+      return "all";
+    }
+
+    if (
+      normalized.includes("inactive") ||
+      normalized.includes("nonaktif") ||
+      normalized.includes("nonaktip")
+    ) {
+      return "inactive";
+    }
+
+    if (
+      normalized.includes("active") ||
+      normalized.includes("aktip")
+    ) {
+      return "active";
+    }
+
+    return null;
+  }
+
+
+  // =====================
+  // UPDATE BUTTON UI
+  // =====================
+  function updateButtonUI() {
+
+    buttons.forEach(btn => {
+
+      const intent = getButtonFilter(btn);
+
+      btn.classList.toggle(
+        "active",
+        intent === currentFilter
+      );
+
+    });
+
+  }
+
+
+  // =====================
+  // NORMALISASI STATUS CARD
+  // =====================
+  function getCardStatus(card) {
+
+    const rawTeam = (card.dataset.team || "")
+      .toLowerCase()
+      .trim();
+
+    const normalized = rawTeam.replace(/[\s_-]/g, "");
+
+    const inactiveValues = [
+      "inactive",
+      "nonactive",
+      "nonaktif",
+      "nonaktip",
+      "false"
+    ];
+
+    if (inactiveValues.includes(normalized)) {
+      return "inactive";
+    }
+
+    return "active";
+  }
+
+
+  // =====================
+  // UPDATE URL
+  // =====================
   function updateURL() {
-    const params = new URLSearchParams();
-    if (currentFilter && currentFilter !== "active") {
+
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+
+    // Active adalah default
+    if (currentFilter === "active") {
+      params.delete("status");
+    } else {
       params.set("status", currentFilter);
     }
+
+    // Pertahankan parameter search/q
+    const searchKey = params.has("q") && !params.has("search")
+      ? "q"
+      : "search";
+
+    params.delete("search");
+    params.delete("q");
+
     const keyword = (searchBox?.value || "").trim();
+
     if (keyword) {
-      params.set("search", keyword);
+      params.set(searchKey, keyword);
     }
-    const qs = params.toString();
-    const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState({}, "", newUrl);
+
+    const query = params.toString();
+
+    const newURL = url.pathname +
+      (query ? "?" + query : "") +
+      url.hash;
+
+    window.history.replaceState({}, "", newURL);
+
   }
 
-  // 6. FUNGSI UTAMA FILTERING CARD
+
+  // =====================
+  // APPLY FILTER
+  // =====================
   function applyFilter() {
-    const items = document.querySelectorAll(".model-link");
-    const keyword = (searchBox?.value || "").toLowerCase().trim();
 
-    items.forEach(item => {
-      const team = (item.dataset.team || "").toLowerCase().trim();
-      const status = (item.dataset.status || "").toLowerCase().trim();
-      const name = (item.dataset.name || "").toLowerCase();
+    const keyword = (searchBox?.value || "")
+      .toLowerCase()
+      .trim();
 
-      // Cek status model berdasarkan data-team ("aktip"/"nonaktip") maupun data-status
-      const isInactive = (team === "nonaktip" || status === "non active" || status === "inactive");
-      const itemCategory = isInactive ? "inactive" : "active";
+    cards.forEach(card => {
 
-      const matchStatus = (currentFilter === "all") || (itemCategory === currentFilter);
-      const matchSearch = (keyword === "") || name.includes(keyword);
+      const team = getCardStatus(card);
 
-      item.style.display = (matchStatus && matchSearch) ? "block" : "none";
+      const name = (card.dataset.name || "")
+        .toLowerCase()
+        .trim();
+
+      const matchFilter =
+        currentFilter === "all" ||
+        team === currentFilter;
+
+      const matchSearch =
+        keyword === "" ||
+        name.includes(keyword);
+
+      card.style.display =
+        (matchFilter && matchSearch) ? "block" : "none";
+
     });
+
   }
 
-  // Jalankan UI tombol merah langsung
+
+  // =====================
+  // FILTER BUTTON EVENT
+  // =====================
+  buttons.forEach(btn => {
+
+    btn.addEventListener("click", function(e) {
+
+      e.preventDefault();
+
+      const selectedFilter = getButtonFilter(this);
+
+      if (!selectedFilter) return;
+
+      currentFilter = selectedFilter;
+
+      updateButtonUI();
+      applyFilter();
+      updateURL();
+
+    });
+
+  });
+
+
+  // =====================
+  // SEARCH INPUT EVENT
+  // =====================
+  if (searchBox) {
+
+    searchBox.addEventListener("input", function() {
+
+      applyFilter();
+      updateURL();
+
+    });
+
+  }
+
+
+  // =====================
+  // INITIAL FILTER
+  // =====================
   updateButtonUI();
   applyFilter();
 
-  // 7. PANTAU OTOMATIS SAAT CSV SELESAI INJECT CARD KE .model-grid
-  if (grid) {
-    const observer = new MutationObserver(() => {
-      applyFilter();
-    });
-    observer.observe(grid, { childList: true });
-  }
-})();
-
-
+}
 
 
 // =====================
@@ -1502,7 +1615,6 @@ document.addEventListener("keydown", function(e) {
 // =====================
 // OPEN MODEL MODAL
 // =====================
-
 function openModal(card) {
 
   // =====================
@@ -1543,7 +1655,6 @@ function openModal(card) {
   document.getElementById("modal").style.display = "flex";
 
 }
-
 
 
 // =====================
@@ -1596,6 +1707,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 </script>
+
 
 
 
