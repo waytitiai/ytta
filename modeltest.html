@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  
+<style>
+    
+header, footer, .widget, .post {
+  display: none !important;
+}
+
+/* default = desktop */
+.mobile-menu {
+  display: none;
+}
+  
+#navbar-iframe {
+  display: none !important;
+}
+
+/* === BG MODE (VIDEO OFF) == */
+#bg-video,
+.overlay {
+  display: none !important;
+}
+
+body {
+  background: #f5f6fa; /* default putih */
+  /* kalau mau pakai gambar:
+  background: url('https://files.catbox.moe/p6hvx6.webp') no-repeat center/cover;
+  */
+  font-family: 'Inter', Arial, sans-serif;
+
+}
+
+/* LOGO */
+.logo img {
+    height: 12vw;
+    width: auto;
+    object-fit: contain;
+}
+.center {
+  display: none !important;
+}
+
+/* VIDEO */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* TOPBAR */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12.5vh;
+  min-height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 20000;
+
+  /* ✨ GLASS BASE */
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+
+  transition: 0.3s ease;
+}
+
+.topbar.scrolled {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 6.5vh;
+}
+
+.menu-btn {
+  font-size: 4.5vh;
+  cursor: pointer;
+}
+
+.right {
+  display: flex;
+  gap: 15px;
+  margin-left: auto;
+}
+
+/* BUTTON */
+.right a {
+  text-decoration: none;
+  color: black !important;
+  padding: 0.6em 1.2em;
+  font-size: 1.6vh;
+  border-radius: 999px;
+}
+
+.login {
+  background: red;
+}
+
+.buyer {
+  background: #eee;
+  color: black !important;
+}
+  
+/* SIDEBAR (CLICK ONLY, NO HOVER NGINTIP) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -100vh; /* FULL HIDE */
+  width: 50vh;
+  height: 100%;
+
+  /* 🔥 GRADIENT */
+  background: linear-gradient(
+    to bottom right,
+    #76869F,
+    rgb(31, 33, 54)
+  );
+
+  padding-top: 13vh;
+  z-index: 10000;
+
+  transition: 0.3s ease;
+}
+
+.sidebar.active {
+  left: 0;
+}
+  
+.center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 30px;
+}
+
+.center a {
+  text-decoration: none;
+  color: white;
+  padding: 0.6em 1.2em;
+  font-size: 1.6vh;
+  border-radius: 20px;
+
+}
+
+/* MENU STYLE */
+.sidebar a {
+  display: block;
+  padding: 16px 30px;
+  color: white;
+  text-decoration: none;
+  font-size: 32px;
+
+  position: relative;
+  transition: 0.25s ease;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.05);
+  padding-left: 40px;
+}
+
+/* 🔥 GARIS BAWAH */
+.sidebar a::after {
+  content: "";
+  position: absolute;
+  left: 30px;          /* ikut padding */
+  bottom: 10px;
+
+  width: calc(100% - 60px); /* biar gak nabrak kanan */
+  height: 2px;
+
+  background: white;
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.3s ease;
+}
+
+/* hover → muncul */
+.sidebar a:hover::after {
+  transform: scaleX(1);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #-video {
+    object-position: center 30%;
+    height: 100%;
+  }
+
+  .center,
+  .right {
+    display: none !important;
+  }
+    .mobile-menu {
+    display: block;
+  }
+
+
+  .topbar {
+    height: 10vh;
+    min-height: 60px;
+z-index: 15000 !important;
+  }
+  
+  .menu-btn {
+    font-size: 26px;
+  }
+  
+  .sidebar {
+  width: 35vh;
+  height: 100%;
+  padding-top: 12vh;
+z-index: 14000 !important;
+
+}
+  
+  .sidebar a {
+    display: block;
+    padding: 16px 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 2vh;
+    position: relative;
+    transition: 0.25s ease;
+}
+
+  
+  .left {
+    gap: 1.5vh;
+}
+
+  .logo img {
+    height: 12vh;
+  }
+  
+  .menu-btn {
+    font-size: 3.5vh;
+    cursor: pointer;
+}
+  .login, .buyer {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .overlay {
+    backdrop-filter: blur(2px);
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2) 40%,
+      rgba(0,0,0,0.8) 100%
+    );
+  }
+}
+
+/* === MODEL GRID === */
+.model-container {
+  margin-top: 15vh;
+  padding: 40px;
+}
+
+.filter-bar {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.filter-bar button {
+  border: 2px solid #ddd;
+  background: transparent;
+  padding: 10px 20px;
+  border-radius: 30px;
+  margin: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-bar button:hover,
+.filter-bar .active {
+  background: red;
+  color: white;
+  border-color: red;
+}
+
+.main-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  
+}
+
+.sub-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  
+}
+
+
+
+button,
+a,
+p {
+  font-family: 'Inter', sans-serif;
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+
+.model-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}  
+
+/* base image */
+.model-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.25s ease;
+}
+
+/* ACTIVE = normal */
+.model-link[data-team="aktip"] .model-card img {
+  filter: none;
+}
+
+/* NON AKTIF = BW */
+.model-link[data-team="nonaktip"] .model-card img {
+  filter: grayscale(100%) brightness(0.75) contrast(0.9);
+}
+  
+.page-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.sub-title {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #888;
+  margin: 0;
+}
+
+.main-title {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 6px 0 6px;
+  background: linear-gradient(90deg, red, hotpink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.desc-text {
+  font-size: 13px;
+  color: #888;
+  margin: 0 auto;
+  max-width: 420px;
+  line-height: 1.4;
+}
+
+.desc-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px auto 0;
+  max-width: 420px;
+  font-size: 12px;
+  color: #888;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.desc-list li {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 4px;
+}
+
+/* bullet custom kecil biar premium */
+.desc-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #aaa;
+}
+  
+  
+.model-card p {
+  padding: 10px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transition: 0.3s;
+  margin: 0;
+  padding: 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+
+  z-index: 2;
+}
+
+# {
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  margin-left: 10px;
+}
+
+ul > li {
+  list-style: none;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+
+
+.model-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+  aspect-ratio: 4 / 5;
+
+  /* 🔥 BACKGROUND GLOBAL */
+  background: url('https://files.catbox.moe/p6hvx6.webp') center/cover no-repeat;
+}
+
+/* PNG IMAGE */
+.model-card img {
+  width: 100%;
+  height: 100%;
+  
+  display: block;
+  transition: 0.25s ease;
+  background-size: cover;        /* 🔥 isi penuh frame */
+  background-position: top center; /* 🔥 fokus ke atas */
+  background-repeat: no-repeat;
+}
+
+/* ACTIVE */
+.model-link[data-team="aktip"] .model-card img {
+  filter: none;
+}
+
+/* NON ACTIVE */
+.model-link[data-team="nonaktip"] .model-card img {
+  filter: grayscale(100%) brightness(0.75) contrast(0.9);
+}
+
+/* TEXT OVERLAY */
+.model-card p {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+
+  z-index: 3;
+}
+
+
+/* =========================
+   MODAL / POPUP
+========================= */
+
+/* BACKDROP BLUR */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* CONTENT WRAPPER */
+.modal-content {
+  display: flex;
+  flex-direction: column;   /* 🔥 stack ke bawah */
+  align-items: center;
+  gap: 15px;                /* jarak frame & button */
+}
+
+/* FRAME */
+.modal-frame {
+  position: relative;
+
+  width: 60vw;
+  max-width: 600px;
+  min-width: 320px;
+
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* isi ke bawah */
+}
+
+
+/* =========================
+   BACKGROUND LAYER
+========================= */
+
+.modal-custom-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  background: url('https://files.catbox.moe/p6hvx6.webp') center/cover no-repeat;
+
+  z-index: 0;
+
+  /* 🔥 optional premium blur */
+  transform: scale(1.1);
+}
+
+
+
+
+.modal-bg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-size: cover;        /* 🔥 isi penuh frame */
+  background-position: top center; /* 🔥 fokus ke atas */
+  background-repeat: no-repeat;
+
+  z-index: 1;
+}
+
+
+
+/* =========================
+   INFO PANEL
+========================= */
+
+.modal-info {
+  position: relative;
+  padding: 15px;
+  width: 100%;
+
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+
+  color: black;
+  z-index: 2;
+
+  /* 🔥 biar kontras selalu aman */
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.modal-action {
+  width: 60vw;
+  max-width: 600px;
+  min-width: 320px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+transform: translateY(-10px);
+
+  position: relative; /* 🔥 bukan absolute */
+  width: 100%;
+  padding: 10px 15px 20px; /* kasih jarak bawah */
+  flex-direction: column; /* 🔥 ini kunci */
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+.subscribe-btn.alt {
+  background: linear-gradient(135deg, #a612e1, #222);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+#close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 3;
+  color: white;
+}
+
+
+/* =========================
+   MOBILE FIX
+========================= */
+
+@media (max-width: 768px) {
+
+  .modal {
+    padding: 20px;
+  }
+
+  .modal-content {
+    width: 100%;
+  }
+
+  .modal-frame {
+    width: 90vw;
+  }
+
+  #close {
+    top: 8px;
+    right: 12px;
+  }
+}
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .modal-action {
+    width: 90vw;
+  }
+
+  .model-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .model-container {
+    padding: 16px;
+  }
+  
+   .main-title {
+    font-size: 24px;
+  }
+
+  .sub-title {
+    font-size: 12px;
+  }
+
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* sidebar kiri */
+.member-sidebar {
+  width: 250px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  height: 500px;
+  overflow: hidden;
+}
+
+#memberList {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.member-item {
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.member-item:hover {
+  background: #eee;
+}
+
+.member-item.active {
+  color: red;
+  font-weight: bold;
+}
+
+/* modal */
+.modal {
+  display: none;
+padding-top: 10vh;
+  position: fixed;
+  z-index: 20000;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 90vh;
+
+}
+
+/* FRAME 4:5 */
+.modal-frame {
+  position: relative;
+
+  width: 60vw;              
+  max-width: 600px;         
+  min-width: 320px;
+
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* BG IMAGE */
+
+
+/* layer ke-2 */
+.modal-bg.second {
+  opacity: 0;
+}
+
+.modal-frame {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+
+
+.modal-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.modal-bg::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+.modal-info,
+.modal-action,
+#close {
+  position: relative;
+  z-index: 10;
+}
+
+.modal-frame,
+#close {
+  pointer-events: auto; /* tapi isi popup tetap bisa diklik */
+}
+
+/* INFO OVERLAY */
+.modal-info {
+  position: absolute;
+  bottom: 60px;
+  width: 100%;
+  padding: 15px;
+
+  background: linear-gradient(
+    to top,
+    rgba(255,255,255,0.85),
+    rgba(255,255,255,0.4),
+    transparent
+  );
+
+  backdrop-filter: blur(6px);
+
+  color: #111;
+}
+
+.modal-info h2,
+.modal-info p {
+  text-shadow: 0 1px 3px rgba(255,255,255,0.4);
+}
+
+/* BUTTON AREA */
+
+.subscribe-btn {
+  padding: 12px;
+  width: 100%;         /* full lebar */
+  text-align: center;
+}
+
+#close {
+  font-size: 26px;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+}
+
+
+/* responsive */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+.modal {
+  padding-top: 80px; /* biar gak ketiban topbar */
+}
+
+  .modal-content {
+    width: auto;
+    max-width: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-frame {
+    width: 90vw;
+  }
+
+.modal-left img {
+  width: 200px;
+}
+
+#close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10;
+  color: white;
+}
+
+  .member-sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+
+}  
+
+.subscribe-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 18px;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  text-decoration: none;   /* 🔥 ilangin underline */
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #ff2d2d, #ff6a6a);
+  color: white !important;
+box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2);
+  transition: 0.25s ease;
+}
+
+/* hover effect */
+.subscribe-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.3);
+}
+
+/* klik feel */
+.subscribe-btn:active {
+  transform: scale(0.96);
+}
+
+
+
+.sidebar .buyer-login {
+  display: block;
+  margin: 30px 20px 0;
+  padding: 12px 16px;
+
+  text-align: center;
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  color: white;
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #ffffff20, #ffffff05);
+  backdrop-filter: blur(6px);
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  transition: 0.25s ease;
+}
+
+.sidebar .buyer-login:hover {
+  background: white;
+  color: black;
+  transform: translateY(-2px);
+}  
+
+
+
+/* ===================== */
+/* ABOUT MODAL DARK */
+/* ===================== */
+
+.about-modal {
+  display: none; /* default hidden */
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* box */
+.about-modal-content {
+  background: linear-gradient(135deg, #111, #1c1c1c);
+  color: #eee;
+
+  width: 90%;
+  max-width: 700px;
+  height: 80vh;              /* 🔥 BATAS TINGGI */
+  
+  margin: auto;
+  border-radius: 16px;
+
+  display: flex;             /* 🔥 FLEX */
+  flex-direction: column;    /* 🔥 BIAR ISI KE BAWAH */
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  position: relative;
+
+  animation: fadeIn 0.3s ease;
+}
+
+.about-body {
+  padding: 25px;
+  overflow-y: auto;   /* 🔥 SCROLL DI DALAM */
+  flex: 1;            /* 🔥 NGISI SISA RUANG */
+}
+
+/* optional: scrollbar biar cakep */
+.about-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.about-body::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 10px;
+}
+
+/* animasi */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-content h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.about-content h1 span {
+  display: block;
+  font-size: 14px;
+  color: #888;
+}
+
+.about-content p {
+  color: #bbb;
+  margin-bottom: 16px;
+}
+
+.about-content .highlight {
+  color: white;
+  font-weight: bold;
+}
+
+.about-content .quote {
+  margin: 25px 0;
+  padding-left: 15px;
+  border-left: 3px solid #444;
+  font-style: italic;
+  color: #aaa;
+}
+
+.about-content .closing {
+  margin-top: 30px;
+  font-weight: bold;
+  color: white;
+}
+
+/* CLOSE BTN */
+.about-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #aaa;
+  transition: 0.2s;
+}
+
+.about-close:hover {
+  color: white;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .about-content {
+    width: 90vw;
+    padding: 25px;
+    margin-top: 20%;
+  }
+}
+</style>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="left">
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <a href="index.html" class="logo" target="_blank" rel="noopener noreferrer">
+  <img src="images/Copilot_20260613_135935.png">
+</a>
+  </div>
+  
+
+  <div class="right">
+  <a href="https://javai.myr.id/m/ytta-content-access" class="login" target="_blank" rel="noopener noreferrer">MEMBERSHIP</a>
+  <a href="https://javai.myr.id/portal" class="buyer" target="_blank" rel="noopener noreferrer">BUYER LOGIN ▼</a>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <a href="https://javai.myr.id/m/bacolpedia-gallery-access" target="_blank" rel="noopener noreferrer">Membership</a>
+  <a href="https://forms.gle/4Q1fZkFDQ5CSNXMx6" target="_blank" rel="noopener noreferrer">Private Order</a>
+  <a href="products.html">Products</a>
+  <a href="models.html">FAP Models</a>
+  
+    <!-- MOBILE MENU -->
+  <div class="menu mobile-menu">
+  <a href="#" id="aboutBtn">ABOUT US</a> 
+    <br><br><br><br>
+  <a href="https://javai.myr.id/portal" class="buyer-login" target="_blank" rel="noopener noreferrer">
+  Buyer Login
+</a>
+  </div>
+</div> <!-- ⬅️ INI PENUTUP SIDEBAR -->
+
+<!-- CONTENT -->
+<div class="model-container">
+
+<div class="page-header">
+  <p class="sub-title">DATA BASE STATUS</p>
+  <h1 class="main-title">YTTA MODELS FAP</h1>
+<ul class="desc-list">
+  <li>Active & Non Active: Adalah keterangan status Thread Gallery pada konten membership</li>
+    <ul>
+      <li>✔Active: Memiliki subscriber (Gallery Terbuka)</li>
+      <li>✘Non Active: Model tak memiliki subscriber (Galerry Terkunci)</li>
+    </ul>
+    <li>Jumlah gallery adalah total "Cloud" data base photo dan video dari tiap model yang real time terupdate seiring gallery bertambah</li>
+
+</ul>
+</div>
+</div>
+
+<div class="filter-bar">
+  <button class="active" data-filter="all">Semua Model</button>
+  <button data-filter="aktip">Active</button>
+  <button data-filter="nonaktip">Inactive</button>
+<input type="text" id="searchBox" placeholder="Cari model...">
+</div>
+
+
+<div class="layout">
+
+<div class="model-grid">
+  
+  
+
+</div> <!-- model-grid -->
+</div> <!-- layout -->
+
+<div id="modal" class="modal">
+<div class="modal-content">
+
+  <span id="close">&times;</span>
+
+  <!-- FRAME FOTO -->
+  <div class="modal-frame">
+    <div class="modal-custom-bg"></div>
+    <div class="modal-bg second" id="m-bg2"></div>
+
+    <div class="modal-info">
+      <h2 id="m-name"></h2>
+      <p>Status: <span id="m-status"></span></p>
+      <p>Total: <span id="m-info"></span></p>
+    </div>
+  </div>
+
+  
+  
+<div class="modal-action">
+  <a href="https://javai.myr.id/m/bacolpedia-gallery-access"
+     class="subscribe-btn"
+     id="subscribeBtn"
+     target="_blank">
+    SUBSCRIBE GALLERY
+  </a>
+
+  <a href="https://forms.gle/4Q1fZkFDQ5CSNXMx6"
+     class="subscribe-btn alt"
+     id="orderBtn"
+     target="_blank">
+    PERSONAL ORDER
+  </a>
+
+  <a href="#"
+     class="subscribe-btn"
+     id="productsBtn"
+     target="_blank"
+     rel="noopener noreferrer">
+    EXPLORE PRODUCTS
+  </a>
+</div>
+
+
+</div>
+
+</div>
+
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- ABOUT MODAL -->
+<div id="aboutModal" class="about-modal">
+  <div class="about-modal-content">
+    <span class="about-close">&times;</span>
+
+    <div class="about-body">
+    <h1>
+      About Us
+      <span>YTTA — Yang Tau Tau Aja</span>
+    </h1>
+
+    <p class="highlight">
+      YTTA bukan untuk semua orang—dan memang tidak pernah ditujukan untuk itu.
+    </p>
+
+    <p>
+      Kami adalah ruang kreatif independen bagi komunitas tertutup yang menikmati eksplorasi visual berbasis AI, 
+      dikemas dalam format image gallery, photobook, hingga cerita dalam bentuk komik dan tulisan. 
+      Di sini, imajinasi tidak dibatasi norma umum—tapi tetap dikendalikan oleh kesadaran akan batas.
+    </p>
+
+    <p>
+      Lahir dari minimnya ruang aman untuk berekspresi tanpa mengganggu realita, YTTA menjadi tempat di mana 
+      ide-ide absurd, liar, dan eksperimental bisa hidup tanpa harus “menjelaskan diri” ke publik. 
+      Setiap karya dibangun dengan rasa, konsistensi visual, dan keberanian dalam konsep—bukan sekadar asal jadi.
+    </p>
+
+    <div class="quote">
+      Kami paham garisnya.<br>
+      Fiksi tetap fiksi, realita tetap realita.
+    </div>
+
+    <p>
+      Karena itu, seluruh konten di sini ditujukan untuk konsumsi privat, dalam lingkup yang memahami konteksnya. 
+      Tidak untuk menyerang, merendahkan, atau merusak citra individu di dunia nyata—melainkan sebagai bentuk 
+      apresiasi dalam realitas alternatif yang kami ciptakan sendiri.
+    </p>
+
+    <p class="closing">
+      Ini bukan sekadar tempat konten.<br>
+      Ini adalah ruang dengan rasa, batas, dan cara mainnya sendiri.
+    </p>
+
+    <div class="footer">
+      Kalau kamu paham, kamu di tempat yang tepat.
+    </div>
+  </div>
+
+  </div>
+</div>
+
+
+
+<script>
+
+// =====================
+// TOPBAR SCROLL
+// =====================
+window.addEventListener("scroll", function () {
+  const topbar = document.querySelector(".topbar");
+
+  if (topbar) {
+    if (window.scrollY > 10) {
+      topbar.classList.add("scrolled");
+    } else {
+      topbar.classList.remove("scrolled");
+    }
+  }
+});
+
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("active");
+}
+
+
+// =====================
+// LOAD DATA FROM SHEET
+// =====================
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxSFg07c0hg4BKKKw1EkhGcrEcZYtTue0X-ySjDIeu9j3xOevlBqn_L-VX8vhii9hclAZAIWMf8iNb/pub?gid=502386963&single=true&output=csv";
+
+let cards = [];
+
+fetch(sheetURL)
+  .then(res => res.text())
+  .then(data => {
+    const rows = data.split("\n").slice(1);
+    let html = "";
+
+    rows.forEach(row => {
+      const match = row.match(/(<a .*<\/a>)/);
+      if (match) {
+        html += match[0];
+      }
+    });
+
+    document.querySelector(".model-grid").innerHTML = html;
+
+    // Ambil card setelah HTML selesai dimasukkan
+    cards = document.querySelectorAll(".model-link");
+
+    // Jalankan filter setelah card tersedia
+    initAfterLoad();
+
+  })
+  .catch(error => {
+    console.error("Gagal memuat data model:", error);
+  });
+
+
+// =====================
+// MODAL
+// =====================
+document.getElementById("close").onclick = () => {
+  document.getElementById("modal").style.display = "none";
+};
+
+
+// EVENT DELEGATION
+document.addEventListener("click", function(e) {
+  const card = e.target.closest(".model-link");
+
+  if (card) {
+    e.preventDefault();
+    openModal(card);
+  }
+});
+
+
+// =====================
+// FILTER & SEARCH
+// =====================
+function initAfterLoad() {
+  const buttons = document.querySelectorAll(".filter-bar button");
+  const searchBox = document.getElementById("searchBox");
+  const items = document.querySelectorAll(".model-link");
+
+  // 1. BACA URL PARAMETER SAAT HALAMAN DIBUKA
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramStatus = (urlParams.get("status") || "").toLowerCase().trim();
+  // Mendukung parameter ?search= maupun ?q=
+  const paramSearch = urlParams.get("search") || urlParams.get("q") || "";
+
+  // JIKA ADA PARAMETER DI URL PAKAI ITU, JIKA TIDAK ADA DEFAULT KE "active"
+  let currentFilter = paramStatus ? paramStatus : "active";
+
+  // Isi searchBox jika ada parameter pencarian di URL
+  if (searchBox && paramSearch) {
+    searchBox.value = paramSearch;
+  }
+
+  // 2. SESUAIKAN TAMPILAN TOMBOL AKTIF & PASANG EVENT KLIK
+  buttons.forEach(btn => {
+    const filterValue = (btn.dataset.filter || "").toLowerCase().trim();
+    
+    // Cocokkan tombol aktif dengan currentFilter (baik dari URL maupun default "active")
+    if (filterValue === currentFilter) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
+
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      currentFilter = (btn.dataset.filter || "all").toLowerCase().trim();
+      updateURL();
+      applyFilter();
+    });
+  });
+
+  // EVENT SEARCH BOX
+  if (searchBox) {
+    searchBox.addEventListener("input", () => {
+      updateURL();
+      applyFilter();
+    });
+  }
+
+  // 3. FUNGSI UPDATE URL SECARA REAL-TIME (TANPA RELOAD)
+  function updateURL() {
+    const params = new URLSearchParams();
+    
+    // Simpan status di URL (opsional: jika default "active" dan kosong, URL tetap bersih)
+    if (currentFilter && currentFilter !== "active") {
+      params.set("status", currentFilter);
+    }
+    
+    const keyword = (searchBox?.value || "").trim();
+    if (keyword) {
+      params.set("search", keyword);
+    }
+
+    const queryString = params.toString();
+    const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
+    window.history.replaceState({}, "", newUrl);
+  }
+
+  // 4. FUNGSI UTAMA FILTER
+  function applyFilter() {
+    const keyword = (searchBox?.value || "").toLowerCase().trim();
+
+    items.forEach(item => {
+      const rawStatus = (item.dataset.status || "").toLowerCase().trim();
+      const name = (item.dataset.name || "").toLowerCase();
+
+      // Normalisasi "non active" menjadi "inactive"
+      const normalizedStatus = (rawStatus === "non active") ? "inactive" : rawStatus;
+
+      const matchFilter = (currentFilter === "all") || (normalizedStatus === currentFilter);
+      const matchSearch = (keyword === "") || name.includes(keyword);
+
+      item.style.display = (matchFilter && matchSearch) ? "" : "none";
+    });
+  }
+
+  // 5. JALANKAN FILTER AWAL
+  applyFilter();
+}
+
+
+
+// =====================
+// MODAL INTERACTION
+// =====================
+window.addEventListener("click", function(e) {
+
+  const modal = document.getElementById("modal");
+
+  if (e.target.id === "modal") {
+    modal.style.display = "none";
+  }
+
+});
+
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+    document.getElementById("modal").style.display = "none";
+  }
+
+});
+
+
+// =====================
+// OPEN MODEL MODAL
+// =====================
+
+function openModal(card) {
+
+  // =====================
+  // DATA MODAL MODEL
+  // =====================
+  const bg = document.getElementById("m-bg2");
+
+  bg.style.opacity = "1";
+  bg.style.backgroundImage = `url(${card.dataset.img2})`;
+
+  document.getElementById("m-name").innerText = card.dataset.name;
+  document.getElementById("m-info").innerText = card.dataset.info + " Galleries";
+  document.getElementById("m-status").innerText = card.dataset.status;
+
+
+  // =====================
+  // BUTTON MARKETING
+  // =====================
+  const modelName = card.dataset.name;
+
+  document.getElementById("subscribeBtn").textContent =
+    "SUBSCRIBE GALLERY — " + modelName;
+
+  document.getElementById("orderBtn").textContent =
+    "PERSONAL ORDER — " + modelName;
+
+  document.getElementById("productsBtn").textContent =
+    "EXPLORE PRODUCTS — " + modelName;
+
+  document.getElementById("productsBtn").href =
+    "https://waytitiai.github.io/ytta/products.html?search=" +
+    encodeURIComponent(modelName);
+
+
+  // =====================
+  // SHOW MODAL
+  // =====================
+  document.getElementById("modal").style.display = "flex";
+
+}
+
+
+
+// =====================
+// ABOUT MODAL
+// =====================
+const aboutModal = document.getElementById("aboutModal");
+const aboutClose = document.querySelector(".about-close");
+const aboutBtn = document.getElementById("aboutBtn");
+
+if (aboutBtn) {
+
+  aboutBtn.addEventListener("click", (e) => {
+
+    e.preventDefault();
+
+    document.getElementById("sidebar").classList.remove("active");
+
+    document.getElementById("aboutModal").style.display = "block";
+
+  });
+
+}
+
+if (aboutClose) {
+
+  aboutClose.onclick = () => {
+    aboutModal.style.display = "none";
+  };
+
+}
+
+if (aboutModal) {
+
+  aboutModal.addEventListener("click", (e) => {
+
+    if (!e.target.closest(".about-content")) {
+      aboutModal.style.display = "none";
+    }
+
+  });
+
+}
+
+document.addEventListener("keydown", (e) => {
+
+  if (e.key === "Escape" && aboutModal) {
+    aboutModal.style.display = "none";
+  }
+
+});
+
+</script>
+
+
+
+ </body>
+</html>
