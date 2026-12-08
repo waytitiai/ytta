@@ -1547,7 +1547,7 @@ document.addEventListener("keydown", (e) => {
 // =====================
 // WELCOME DRIVE VIDEO POPUP (WITH THUMBNAIL)
 // =====================
-function initWelcomePopup() {
+window.addEventListener("load", () => {
   const welcomeModal = document.getElementById("sbWelcomeModal");
   const welcomeClose = document.getElementById("sbWelcomeClose");
   const welcomeMedia = document.getElementById("sbWelcomeMedia");
@@ -1587,11 +1587,7 @@ function initWelcomePopup() {
   }
 });
 
-if (document.readyState === "complete") {
-  initWelcomePopup();
-} else {
-  window.addEventListener("load", initWelcomePopup);
-}
+
 
 
 </script>
