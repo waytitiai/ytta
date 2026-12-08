@@ -1243,10 +1243,6 @@ document.addEventListener("DOMContentLoaded", () => {
 // =====================
 // INIT AFTER LOAD
 // =====================
-
-// =====================
-// INIT AFTER LOAD
-// =====================
 function initAfterLoad() {
 
   const buttons = document.querySelectorAll(".filter-bar button");
@@ -1261,7 +1257,7 @@ function initAfterLoad() {
   const urlKeyword = params.get("search") || params.get("q") || "";
 
   // Filter default
-  let currentFilter = "Terbaru";
+  let currentFilter = "terbaru";
 
   // Search dari URL
   if (searchBox) {
