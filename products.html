@@ -1244,86 +1244,268 @@ document.addEventListener("DOMContentLoaded", () => {
 // INIT AFTER LOAD
 // =====================
 function initAfterLoad() {
+
   const buttons = document.querySelectorAll(".filter-bar button");
   const searchBox = document.getElementById("searchBox");
+
+  // =====================
+  // BACA URL PARAMETER
+  // =====================
+  const params = new URLSearchParams(window.location.search);
+
+  const urlFilter = (params.get("filter") || "").toLowerCase().trim();
+  const urlKeyword = params.get("search") || params.get("q") || "";
+
+  // Filter default
+  let currentFilter = "terbaru";
+
+  // Search dari URL
+  if (searchBox) {
+    searchBox.value = urlKeyword;
+  }
+
+  // Jika ada parameter filter, gunakan filter tersebut
+  if (urlFilter) {
+    currentFilter = urlFilter;
+  }
+
+  // =====================
+  // DETEKSI FILTER BUTTON
+  // =====================
+  function getButtonFilter(btn) {
+
+    return (
+      btn.dataset.filter ||
+      btn.textContent ||
+      ""
+    ).toLowerCase().trim();
+
+  }
+
+  // =====================
+  // UPDATE BUTTON UI
+  // =====================
+  function updateButtonUI() {
+
+    buttons.forEach(btn => {
+
+      const filter = getButtonFilter(btn);
+
+      btn.classList.toggle(
+        "active",
+        filter === currentFilter.toLowerCase()
+      );
+
+    });
+
+  }
+
+  // =====================
+  // UPDATE URL
+  // =====================
+  function updateURL() {
+
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+
+    // Hapus parameter filter/search lama
+    params.delete("filter");
+    params.delete("search");
+    params.delete("q");
+
+    const keyword = (searchBox?.value || "").trim();
+
+    // SEARCH PRIORITAS UTAMA
+    // Jika search diisi, URL hanya menyimpan search
+    if (keyword) {
+
+      params.set("search", keyword);
+
+    } else if (currentFilter.toLowerCase() !== "terbaru") {
+
+      params.set("filter", currentFilter);
+
+    }
+
+    const query = params.toString();
+
+    window.history.replaceState(
+      {},
+      "",
+      url.pathname +
+      (query ? "?" + query : "") +
+      url.hash
+    );
+
+  }
+
+  // =====================
+  // APPLY FILTER
+  // =====================
+  function applyFilter() {
+
+    const keyword = (searchBox?.value || "")
+      .toLowerCase()
+      .trim();
+
+    cards.forEach(card => {
+
+      const category = (card.dataset.category || "")
+        .toLowerCase()
+        .trim();
+
+      const name = (card.dataset.name || "")
+        .toLowerCase()
+        .trim();
+
+      const id = (card.dataset.id || "")
+        .toLowerCase()
+        .trim();
+
+      const tags = (card.dataset.tags || "")
+        .toLowerCase()
+        .trim();
+
+      let matchFilter;
+      let matchSearch;
+
+      // =====================
+      // SEARCH MODE
+      // =====================
+      if (keyword) {
+
+        // Cari ke SELURUH produk
+        // Abaikan filter kategori
+        matchFilter = true;
+
+        matchSearch =
+          name.includes(keyword) ||
+          id.includes(keyword) ||
+          tags.includes(keyword);
+
+      }
+
+      // =====================
+      // CATEGORY / DEFAULT MODE
+      // =====================
+      else {
+
+        if (currentFilter === "terbaru") {
+
+          // Default: cari tag TERBARU
+          matchFilter = tags.includes("terbaru");
+
+        } else if (currentFilter === "all" ||
+                   currentFilter === "semua") {
+
+          matchFilter = true;
+
+        } else {
+
+          // Cocokkan kategori ATAU tags
+          matchFilter =
+            category === currentFilter ||
+            tags.includes(currentFilter);
+
+        }
+
+        matchSearch = true;
+
+      }
+
+      // Tampilkan kartu
+      card.style.display =
+        (matchFilter && matchSearch) ? "flex" : "none";
+
+    });
+
+  }
+
+  // =====================
+  // FILTER BUTTON EVENT
+  // =====================
+  buttons.forEach(btn => {
+
+    btn.addEventListener("click", function(e) {
+
+      e.preventDefault();
+
+      currentFilter = getButtonFilter(this);
+
+      // Kosongkan search saat memilih kategori
+      if (searchBox) {
+        searchBox.value = "";
+      }
+
+      updateButtonUI();
+      applyFilter();
+      updateURL();
+
+    });
+
+  });
+
+  // =====================
+  // SEARCH INPUT EVENT
+  // =====================
+  if (searchBox) {
+
+    searchBox.addEventListener("input", function() {
+
+      applyFilter();
+      updateURL();
+
+    });
+
+  }
+
+  // =====================
+  // INITIAL FILTER
+  // =====================
+  updateButtonUI();
+  applyFilter();
+  updateURL();
+
+  // =====================
+  // MODAL CLOSE
+  // =====================
   const modal = document.getElementById("modal");
   const closeBtn = document.getElementById("close");
 
-  let currentFilter = "all";
-
-  // FILTER BUTTON
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      currentFilter = (btn.dataset.filter || "all").toLowerCase();
-      applyFilter();
-    });
-  });
-
-  // SEARCH INPUT
-  if (searchBox) {
-    searchBox.addEventListener("input", applyFilter);
-  }
-
-    // URL PARAMETER SEARCH
-  const params = new URLSearchParams(window.location.search);
-  const urlKeyword = params.get("search");
-
-  if (urlKeyword && searchBox) {
-    searchBox.value = urlKeyword;
-    applyFilter();
-  }
-
-  // APPLY FILTER
-  function applyFilter() {
-    const keyword = (searchBox?.value || "").toLowerCase().trim();
-
-    cards.forEach(card => {
-      const category = (card.dataset.category || "").toLowerCase();
-      const name = (card.dataset.name || "").toLowerCase();
-      const id = (card.dataset.id || "").toLowerCase();
-      const tags = (card.dataset.tags || "").toLowerCase();
-
-      const matchFilter =
-        currentFilter === "all" ||
-        category === currentFilter ||
-        tags.includes(currentFilter);
-
-      const matchSearch =
-        keyword === "" ||
-        name.includes(keyword) ||
-        id.includes(keyword) ||
-        tags.includes(keyword);
-
-      // Pakai "flex" agar susunan gambar, harga, dan tombol tetap rapi
-      card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
-    });
-  }
-
-  // MODAL CLOSE (Jika masih dipakai)
   function closeModal() {
+
     if (!modal) return;
+
     modal.style.display = "none";
+
     const container = document.getElementById("checkout-container");
+
     if (container) container.innerHTML = "";
+
   }
 
   if (closeBtn) closeBtn.onclick = closeModal;
 
   if (modal) {
-    modal.addEventListener("click", (e) => {
+
+    modal.addEventListener("click", e => {
+
       if (!e.target.closest(".modal-content")) {
         closeModal();
       }
+
     });
+
   }
 
-  document.addEventListener("keydown", (e) => {
+  document.addEventListener("keydown", e => {
+
     if (e.key === "Escape") closeModal();
+
   });
+
 }
+
 
 // =====================
 // ABOUT MODAL
